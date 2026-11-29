@@ -1,6 +1,6 @@
 {
   "source": "Data.xlsx",
-  "generatedAt": "2026-11-19T14:18:59.184752+00:00",
+  "generatedAt": "2026-11-29T23:16:42.696892+00:00",
   "songs": [
     {
       "id": 101001,
@@ -228,6 +228,18 @@
         "hard": 17,
         "normal": 13,
         "easy": 7
+      }
+    },
+    {
+      "id": 101020,
+      "nameId": 2098,
+      "band": "MyGO!!!!!",
+      "category": "오리지널",
+      "levels": {
+        "expert": 25,
+        "hard": 20,
+        "normal": 13,
+        "easy": 8
       }
     },
     {
@@ -963,6 +975,18 @@
       }
     },
     {
+      "id": 401006,
+      "nameId": 2099,
+      "band": "millsage",
+      "category": "오리지널",
+      "levels": {
+        "expert": 28,
+        "hard": 23,
+        "normal": 16,
+        "easy": 9
+      }
+    },
+    {
       "id": 402001,
       "nameId": 2081,
       "band": "millsage",
@@ -1652,6 +1676,16 @@
       "id": 2097,
       "original": "KEEP ON",
       "translated": "KEEP ON"
+    },
+    {
+      "id": 2098,
+      "original": "回層浮",
+      "translated": "회상"
+    },
+    {
+      "id": 2099,
+      "original": "反照は背理",
+      "translated": "Reflection Implies a Contradiction"
     }
   ]
 }
