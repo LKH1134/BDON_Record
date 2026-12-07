@@ -120,7 +120,7 @@ function renderRatingDetails(breakdown) {
   const songs = new Map(state.catalog.songs.map(song => [song.id, song]));
   $('rating-details-list').innerHTML = entries.length ? entries.map((entry, index) => {
     const song = songs.get(entry.songId);
-    const name = state.catalog.names.get(song.id);
+    const name = song;
     return `<li class="rating-entry" data-song="${entry.songId}" data-difficulty="${entry.difficulty}">
       <span class="rating-entry-rank" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
       <div class="rating-entry-song"><div class="song-name">${escapeHtml(name.translated || name.original)}</div>
@@ -137,7 +137,7 @@ function visibleSongs() {
   const record = $('record-filter').value;
   const sort = $('level-sort').value;
   const songs = state.catalog.songs.filter(song => {
-    const name = state.catalog.names.get(song.id);
+    const name = song;
     const status = state.records.get(recordKey(song.id));
     return (!band || getBandCategory(song.band) === band) && (!query || [name.original, name.translated, song.band, getBandCategory(song.band)].some(v => v?.normalize('NFKC').toLocaleLowerCase().includes(query)))
       && (!record || (record === 'none' ? !status : status === record));
@@ -156,7 +156,7 @@ function renderSongs() {
   $('result-count').textContent = songs.length;
   $('table-count').textContent = `전체 ${state.catalog.songs.length}곡 중 ${songs.length}곡`;
   $('song-list').innerHTML = songs.length ? songs.map(song => {
-    const name = state.catalog.names.get(song.id);
+    const name = song;
     const title = name.translated || name.original;
     const status = state.records.get(recordKey(song.id));
     const [style, monogram] = bandStyle[song.band] || ['', '♪'];
@@ -318,7 +318,6 @@ async function initialize() {
   }
   try {
     const [catalog, identity] = await Promise.all([api('/api/catalog'), api('/api/me')]);
-    catalog.names = new Map(catalog.strings.map(s => [s.id, s]));
     state.catalog = catalog;
     state.user = identity.user;
     if (state.user) await loadRecords();

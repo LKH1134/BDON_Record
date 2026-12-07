@@ -1,15 +1,16 @@
 # Songs 인덱스와 곡 분류
 
-## 2026-12-07 곡 이름 index 통합 (최신, `test`만 반영)
+## 2026-12-07 곡 이름을 Songs에 통합 (최신, `test`만 반영)
 
-사용자 요청으로 Songs의 `곡 이름 index` 열을 없애고 Strings의 index를 곡 ID와 같은 값으로 바꿨습니다. 이제 Songs는 `index / 밴드 / 곡 분류 / Expert / Hard / Normal / Easy` 7열이며, Strings는 `index(곡 ID) / 원문 / 번역명`을 곡 ID 오름차순으로 둡니다. 예: 「ドラマツルギー」는 `2100` → `402006`. 기존 100곡의 이름·밴드·분류·레벨은 바뀌지 않았고, Info의 Strings 규칙도 갱신했습니다.
+사용자 요청으로 Strings 시트를 없애고 곡 이름을 Songs에 바로 넣었습니다. Songs는 `index / 원문 / 번역명 / 밴드 / 곡 분류 / Expert / Hard / Normal / Easy` 9열이며, 한 행에서 곡 ID와 곡명을 함께 봅니다. 기존 100곡의 원문·번역명·밴드·분류·레벨은 바뀌지 않았습니다. Info의 Strings 규칙 행은 `곡 이름 | Songs의 원문·번역명 열 | 번역명이 비어 있으면 원문 표시`로 바꿨습니다. 같은 날 먼저 `test`에 올린 `67af875`(Strings index를 곡 ID로 통일)는 이 작업의 중간 단계입니다.
 
-- importer: 곡마다 같은 ID의 Strings 행이 있어야 하고, 곡이 없는 Strings 행이나 예전 헤더는 거부합니다. 카탈로그 `songs`에서 `nameId`를 없앴고 `strings[].id`는 곡 ID입니다.
-- 화면: `public/app.js`가 `song.id`로 곡 이름을 찾습니다. API·D1 기록은 원래 곡 ID만 써서 DB migration은 필요 없습니다.
-- 테스트: 과거 ID 이전 테스트는 `이름 번호 − 1000 = 예전 곡 ID` 관계 대신 `migrations/0002_song_ids.sql`의 대응표 92개를 직접 읽습니다. importer 테스트에 이름 행 누락·남는 행 검사를 추가했습니다.
-- 검증: 전체 테스트 60개(importer 5개 포함), Workers dry-run, Pages 빌드를 통과했습니다. 로컬 Pages 미리보기에서 100곡 이름 표시와 「드라마트루기」 검색을 확인했습니다. 로그인·기록 편집 화면은 수동으로 확인하지 않았습니다(jsdom 테스트로만 검증).
-- `main` 병합·Workers 배포·Pages 배포는 하지 않았습니다. 운영은 아직 이전 카탈로그 형식(`nameId`)입니다. 반영하려면 `test`를 `main`에 병합한 뒤 Workers를 배포해야 합니다(카탈로그가 Worker에 포함됨).
-- 이후 신곡 규칙: 정식 곡 ID를 정한 뒤 Strings에도 같은 ID로 이름 행을 추가합니다. 별도의 Strings 번호(`2101` 등)는 더 이상 발급하지 않습니다.
+- 카탈로그: `songs`가 `{ id, original, translated, band, category, levels }`이고 `strings` 배열과 `nameId`는 없습니다.
+- importer: 9열 헤더, 비어 있지 않은 원문, ID·밴드·분류·레벨을 검사합니다. 번역명이 비면 `null`입니다. 예전 헤더나 `Strings` 시트가 남아 있으면 거부합니다.
+- 화면: `public/app.js`가 곡 객체의 `original`·`translated`를 바로 씁니다. API·D1 기록은 원래 곡 ID만 써서 DB migration은 필요 없습니다.
+- 테스트: 과거 ID 이전 테스트는 `migrations/0002_song_ids.sql`의 대응표 92개를 직접 읽습니다. 원문이 같은 「春日影」(`101007` MyGO!!!!!, `601001` CRYCHIC)은 곡 ID로 구분합니다.
+- 검증: 전체 테스트 60개(importer 4개 포함), Workers dry-run, Pages 빌드를 통과했습니다. 로컬 Pages 미리보기에서 100곡 이름 표시와 `드라마`·`ドラマ`·`春日影` 검색을 확인했습니다. 로그인·기록 편집 화면은 수동으로 확인하지 않았습니다(jsdom 테스트로만 검증).
+- `main` 병합·Workers 배포·Pages 배포는 하지 않았습니다. 운영은 아직 이전 카탈로그 형식(`nameId`·`strings`)입니다. 반영하려면 `test`를 `main`에 병합한 뒤 Workers를 배포해야 합니다(카탈로그가 Worker에 포함됨).
+- 이후 신곡 규칙: 정식 곡 ID를 정하고 Songs에 원문·번역명을 포함한 한 줄만 추가합니다. 별도의 문자열 ID는 없습니다.
 
 이하 날짜별 기록은 당시 이력입니다. 현재 상태는 위 최신 기록을 우선합니다.
 
@@ -107,15 +108,19 @@ Ave Mujica 오리지널 범위는 `201001~201019`이며 다음 신규 순번은 
 | 열 | 헤더 | 의미 |
 | --- | --- | --- |
 | A | index | 6자리 곡 ID |
-| B | 밴드 | 실제 밴드명 |
-| C | 곡 분류 | `오리지널` 또는 `커버` |
-| D~G | Expert / Hard / Normal / Easy | 기존 레벨 |
+| B | 원문 | 원어 곡명 (필수) |
+| C | 번역명 | 한국어 등 표시명, 비우면 원문 표시 |
+| D | 밴드 | 실제 밴드명 |
+| E | 곡 분류 | `오리지널` 또는 `커버` |
+| F~I | Expert / Hard / Normal / Easy | 기존 레벨 |
 
-2026-12-07(`test`)부터 `곡 이름 index` 열은 없습니다. `Strings`의 A열은 Songs와 같은 곡 ID이며 곡 하나당 이름 행 하나입니다. `songs` JSON 예:
+2026-12-07(`test`)부터 `Strings` 시트와 `곡 이름 index` 열은 없고 곡명은 Songs에 있습니다. `songs` JSON 예:
 
 ```json
 {
   "id": 102007,
+  "original": "ノンブレス・オブリージュ",
+  "translated": null,
   "band": "MyGO!!!!!",
   "category": "커버",
   "levels": { "expert": 26, "hard": 20, "normal": 14, "easy": 7 }
