@@ -49,10 +49,10 @@ test('local accounts and play records', async t => {
     assert.equal(catalog.songs.length, 100);
     const strings = new Map(catalog.strings.map(s => [s.id, s]));
     for (const song of catalog.songs) {
-      assert.ok(strings.has(song.nameId));
+      assert.ok(strings.has(song.id));
       assert.deepEqual(Object.keys(song.levels), ['expert','hard','normal','easy']);
     }
-    assert.equal(strings.get(2001).original, '迷星叫');
+    assert.equal(strings.get(101001).original, '迷星叫');
   });
   await t.test('guest cannot read or change private records', async () => {
     assert.deepEqual(await guest.request('/api/me'), { user: null });
@@ -154,6 +154,6 @@ test('local accounts and play records', async t => {
     const catalog = JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url), 'utf8'));
     assert.equal(catalog.source, 'Data.xlsx');
     assert.equal(catalog.songs[0].id, 101001);
-    assert.equal(catalog.songs[0].nameId, 2001);
+    assert.equal(catalog.strings[0].id, 101001);
   });
 });

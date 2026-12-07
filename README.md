@@ -112,7 +112,7 @@ Workers 운영과 [Pages CI·배포](https://github.com/LKH1134/BDON_Record/acti
 npm run sync-data
 ```
 
-발급한 곡 ID와 Strings ID를 유지합니다. 이전 형식의 로컬 DB를 사용하는 경우 [Songs 인덱스·기록 이전 안내](docs/SONG_IDS.md)를 참고합니다.
+발급한 곡 ID를 유지합니다. 이전 형식의 로컬 DB를 사용하는 경우 [Songs 인덱스·기록 이전 안내](docs/SONG_IDS.md)를 참고합니다.
 
 ## 로컬 개발
 

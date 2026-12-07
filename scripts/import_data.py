@@ -45,41 +45,44 @@ def read_workbook(path):
         return result
 
 def build_catalog(workbook):
-    if [workbook['Songs'][0].get(column) for column in 'ABCDEFGH'] != [
-            'index', '곡 이름 index', '밴드', '곡 분류', 'Expert', 'Hard', 'Normal', 'Easy']:
-        raise ValueError('Songs columns must be: index, 곡 이름 index, 밴드, 곡 분류, Expert, Hard, Normal, Easy')
-    strings = []
-    string_ids = set()
+    if [workbook['Songs'][0].get(column) for column in 'ABCDEFG'] != [
+            'index', '밴드', '곡 분류', 'Expert', 'Hard', 'Normal', 'Easy']:
+        raise ValueError('Songs columns must be: index, 밴드, 곡 분류, Expert, Hard, Normal, Easy')
+    strings = {}
     for row in workbook['Strings'][1:]:
         if row.get('A') is None: continue
         key, original, translated = row['A'], row.get('B'), row.get('C')
-        if not isinstance(key, int) or key in string_ids or not isinstance(original, str) or not original.strip():
+        if not isinstance(key, int) or key in strings or not isinstance(original, str) or not original.strip():
             raise ValueError('Invalid or duplicate string ID: ' + str(key))
-        string_ids.add(key)
-        strings.append({'id': key, 'original': original, 'translated': translated or None})
+        strings[key] = {'id': key, 'original': original, 'translated': translated or None}
     songs = []
     song_ids = set()
     for row in workbook['Songs'][1:]:
         if row.get('A') is None: continue
-        key, name_id = row['A'], row.get('B')
-        if not isinstance(key, int) or key in song_ids or name_id not in string_ids:
-            raise ValueError('Invalid song or string reference: ' + str(key))
-        category = row.get('D')
+        key = row['A']
+        if not isinstance(key, int) or key in song_ids:
+            raise ValueError('Invalid or duplicate song ID: ' + str(key))
+        if key not in strings:
+            raise ValueError('Missing song name in Strings: ' + str(key))
+        category = row.get('C')
         if (not 100000 <= key <= 999999 or key % 1000 == 0 or category not in CATEGORIES.values()
                 or CATEGORIES.get(key // 1000 % 10) != category):
             raise ValueError('Song ID/category mismatch: ' + str(key))
-        levels = {name: row.get(column) for name, column in [('expert','E'),('hard','F'),('normal','G'),('easy','H')]}
+        levels = {name: row.get(column) for name, column in [('expert','D'),('hard','E'),('normal','F'),('easy','G')]}
         if any(not isinstance(level, int) or not 1 <= level <= 50 for level in levels.values()):
             raise ValueError('Invalid difficulty: ' + str(key))
-        if not isinstance(row.get('C'), str) or not row['C'].strip():
+        if not isinstance(row.get('B'), str) or not row['B'].strip():
             raise ValueError('Missing band: ' + str(key))
-        if key // 10000 != BAND_CODES.get(row['C'], 60):
+        if key // 10000 != BAND_CODES.get(row['B'], 60):
             raise ValueError('Song ID/band mismatch: ' + str(key))
         song_ids.add(key)
-        songs.append({'id': key, 'nameId': name_id, 'band': row['C'], 'category': category, 'levels': levels})
+        songs.append({'id': key, 'band': row['B'], 'category': category, 'levels': levels})
     if not songs: raise ValueError('Workbook contains no songs')
+    unused = sorted(set(strings) - song_ids)
+    if unused: raise ValueError('Strings without a song: ' + ', '.join(map(str, unused)))
     return {'source': 'Data.xlsx', 'generatedAt': datetime.now(timezone.utc).isoformat(),
-            'songs': sorted(songs, key=lambda song: song['id']), 'strings': strings}
+            'songs': sorted(songs, key=lambda song: song['id']),
+            'strings': [strings[key] for key in sorted(strings)]}
 
 def main():
     data = build_catalog(read_workbook(ROOT / 'Data.xlsx'))

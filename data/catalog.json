@@ -1,10 +1,9 @@
 {
   "source": "Data.xlsx",
-  "generatedAt": "2026-12-07T12:37:45.167364+00:00",
+  "generatedAt": "2026-12-07T12:45:20.509558+00:00",
   "songs": [
     {
       "id": 101001,
-      "nameId": 2001,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -16,7 +15,6 @@
     },
     {
       "id": 101002,
-      "nameId": 2002,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -28,7 +26,6 @@
     },
     {
       "id": 101003,
-      "nameId": 2003,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -40,7 +37,6 @@
     },
     {
       "id": 101004,
-      "nameId": 2004,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -52,7 +48,6 @@
     },
     {
       "id": 101005,
-      "nameId": 2005,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -64,7 +59,6 @@
     },
     {
       "id": 101006,
-      "nameId": 2006,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -76,7 +70,6 @@
     },
     {
       "id": 101007,
-      "nameId": 2007,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -88,7 +81,6 @@
     },
     {
       "id": 101008,
-      "nameId": 2008,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -100,7 +92,6 @@
     },
     {
       "id": 101009,
-      "nameId": 2009,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -112,7 +103,6 @@
     },
     {
       "id": 101010,
-      "nameId": 2010,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -124,7 +114,6 @@
     },
     {
       "id": 101011,
-      "nameId": 2011,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -136,7 +125,6 @@
     },
     {
       "id": 101012,
-      "nameId": 2012,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -148,7 +136,6 @@
     },
     {
       "id": 101013,
-      "nameId": 2013,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -160,7 +147,6 @@
     },
     {
       "id": 101014,
-      "nameId": 2014,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -172,7 +158,6 @@
     },
     {
       "id": 101015,
-      "nameId": 2015,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -184,7 +169,6 @@
     },
     {
       "id": 101016,
-      "nameId": 2016,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -196,7 +180,6 @@
     },
     {
       "id": 101017,
-      "nameId": 2017,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -208,7 +191,6 @@
     },
     {
       "id": 101018,
-      "nameId": 2018,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -220,7 +202,6 @@
     },
     {
       "id": 101019,
-      "nameId": 2096,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -232,7 +213,6 @@
     },
     {
       "id": 101020,
-      "nameId": 2098,
       "band": "MyGO!!!!!",
       "category": "오리지널",
       "levels": {
@@ -244,7 +224,6 @@
     },
     {
       "id": 102001,
-      "nameId": 2065,
       "band": "MyGO!!!!!",
       "category": "커버",
       "levels": {
@@ -256,7 +235,6 @@
     },
     {
       "id": 102002,
-      "nameId": 2066,
       "band": "MyGO!!!!!",
       "category": "커버",
       "levels": {
@@ -268,7 +246,6 @@
     },
     {
       "id": 102003,
-      "nameId": 2067,
       "band": "MyGO!!!!!",
       "category": "커버",
       "levels": {
@@ -280,7 +257,6 @@
     },
     {
       "id": 102004,
-      "nameId": 2068,
       "band": "MyGO!!!!!",
       "category": "커버",
       "levels": {
@@ -292,7 +268,6 @@
     },
     {
       "id": 102005,
-      "nameId": 2069,
       "band": "MyGO!!!!!",
       "category": "커버",
       "levels": {
@@ -304,7 +279,6 @@
     },
     {
       "id": 102006,
-      "nameId": 2070,
       "band": "MyGO!!!!!",
       "category": "커버",
       "levels": {
@@ -316,7 +290,6 @@
     },
     {
       "id": 102007,
-      "nameId": 2092,
       "band": "MyGO!!!!!",
       "category": "커버",
       "levels": {
@@ -328,7 +301,6 @@
     },
     {
       "id": 201001,
-      "nameId": 2019,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -340,7 +312,6 @@
     },
     {
       "id": 201002,
-      "nameId": 2020,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -352,7 +323,6 @@
     },
     {
       "id": 201003,
-      "nameId": 2021,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -364,7 +334,6 @@
     },
     {
       "id": 201004,
-      "nameId": 2022,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -376,7 +345,6 @@
     },
     {
       "id": 201005,
-      "nameId": 2023,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -388,7 +356,6 @@
     },
     {
       "id": 201006,
-      "nameId": 2024,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -400,7 +367,6 @@
     },
     {
       "id": 201007,
-      "nameId": 2025,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -412,7 +378,6 @@
     },
     {
       "id": 201008,
-      "nameId": 2026,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -424,7 +389,6 @@
     },
     {
       "id": 201009,
-      "nameId": 2027,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -436,7 +400,6 @@
     },
     {
       "id": 201010,
-      "nameId": 2028,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -448,7 +411,6 @@
     },
     {
       "id": 201011,
-      "nameId": 2029,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -460,7 +422,6 @@
     },
     {
       "id": 201012,
-      "nameId": 2030,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -472,7 +433,6 @@
     },
     {
       "id": 201013,
-      "nameId": 2031,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -484,7 +444,6 @@
     },
     {
       "id": 201014,
-      "nameId": 2032,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -496,7 +455,6 @@
     },
     {
       "id": 201015,
-      "nameId": 2033,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -508,7 +466,6 @@
     },
     {
       "id": 201016,
-      "nameId": 2034,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -520,7 +477,6 @@
     },
     {
       "id": 201017,
-      "nameId": 2035,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -532,7 +488,6 @@
     },
     {
       "id": 201018,
-      "nameId": 2036,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -544,7 +499,6 @@
     },
     {
       "id": 201019,
-      "nameId": 2095,
       "band": "Ave Mujica",
       "category": "오리지널",
       "levels": {
@@ -556,7 +510,6 @@
     },
     {
       "id": 202001,
-      "nameId": 2071,
       "band": "Ave Mujica",
       "category": "커버",
       "levels": {
@@ -568,7 +521,6 @@
     },
     {
       "id": 202002,
-      "nameId": 2072,
       "band": "Ave Mujica",
       "category": "커버",
       "levels": {
@@ -580,7 +532,6 @@
     },
     {
       "id": 202003,
-      "nameId": 2073,
       "band": "Ave Mujica",
       "category": "커버",
       "levels": {
@@ -592,7 +543,6 @@
     },
     {
       "id": 202004,
-      "nameId": 2074,
       "band": "Ave Mujica",
       "category": "커버",
       "levels": {
@@ -604,7 +554,6 @@
     },
     {
       "id": 202005,
-      "nameId": 2075,
       "band": "Ave Mujica",
       "category": "커버",
       "levels": {
@@ -616,7 +565,6 @@
     },
     {
       "id": 202006,
-      "nameId": 2091,
       "band": "Ave Mujica",
       "category": "커버",
       "levels": {
@@ -628,7 +576,6 @@
     },
     {
       "id": 202007,
-      "nameId": 2093,
       "band": "Ave Mujica",
       "category": "커버",
       "levels": {
@@ -640,7 +587,6 @@
     },
     {
       "id": 301001,
-      "nameId": 2037,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -652,7 +598,6 @@
     },
     {
       "id": 301002,
-      "nameId": 2038,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -664,7 +609,6 @@
     },
     {
       "id": 301003,
-      "nameId": 2039,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -676,7 +620,6 @@
     },
     {
       "id": 301004,
-      "nameId": 2040,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -688,7 +631,6 @@
     },
     {
       "id": 301005,
-      "nameId": 2041,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -700,7 +642,6 @@
     },
     {
       "id": 301006,
-      "nameId": 2042,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -712,7 +653,6 @@
     },
     {
       "id": 301007,
-      "nameId": 2043,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -724,7 +664,6 @@
     },
     {
       "id": 301008,
-      "nameId": 2044,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -736,7 +675,6 @@
     },
     {
       "id": 301009,
-      "nameId": 2045,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -748,7 +686,6 @@
     },
     {
       "id": 301010,
-      "nameId": 2046,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -760,7 +697,6 @@
     },
     {
       "id": 301011,
-      "nameId": 2047,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -772,7 +708,6 @@
     },
     {
       "id": 301012,
-      "nameId": 2048,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -784,7 +719,6 @@
     },
     {
       "id": 301013,
-      "nameId": 2049,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -796,7 +730,6 @@
     },
     {
       "id": 301014,
-      "nameId": 2050,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -808,7 +741,6 @@
     },
     {
       "id": 301015,
-      "nameId": 2051,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -820,7 +752,6 @@
     },
     {
       "id": 301016,
-      "nameId": 2052,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -832,7 +763,6 @@
     },
     {
       "id": 301017,
-      "nameId": 2053,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -844,7 +774,6 @@
     },
     {
       "id": 301018,
-      "nameId": 2097,
       "band": "무겐다이 뮤타입",
       "category": "오리지널",
       "levels": {
@@ -856,7 +785,6 @@
     },
     {
       "id": 302001,
-      "nameId": 2076,
       "band": "무겐다이 뮤타입",
       "category": "커버",
       "levels": {
@@ -868,7 +796,6 @@
     },
     {
       "id": 302002,
-      "nameId": 2077,
       "band": "무겐다이 뮤타입",
       "category": "커버",
       "levels": {
@@ -880,7 +807,6 @@
     },
     {
       "id": 302003,
-      "nameId": 2078,
       "band": "무겐다이 뮤타입",
       "category": "커버",
       "levels": {
@@ -892,7 +818,6 @@
     },
     {
       "id": 302004,
-      "nameId": 2079,
       "band": "무겐다이 뮤타입",
       "category": "커버",
       "levels": {
@@ -904,7 +829,6 @@
     },
     {
       "id": 302005,
-      "nameId": 2080,
       "band": "무겐다이 뮤타입",
       "category": "커버",
       "levels": {
@@ -916,7 +840,6 @@
     },
     {
       "id": 401001,
-      "nameId": 2054,
       "band": "millsage",
       "category": "오리지널",
       "levels": {
@@ -928,7 +851,6 @@
     },
     {
       "id": 401002,
-      "nameId": 2055,
       "band": "millsage",
       "category": "오리지널",
       "levels": {
@@ -940,7 +862,6 @@
     },
     {
       "id": 401003,
-      "nameId": 2056,
       "band": "millsage",
       "category": "오리지널",
       "levels": {
@@ -952,7 +873,6 @@
     },
     {
       "id": 401004,
-      "nameId": 2057,
       "band": "millsage",
       "category": "오리지널",
       "levels": {
@@ -964,7 +884,6 @@
     },
     {
       "id": 401005,
-      "nameId": 2058,
       "band": "millsage",
       "category": "오리지널",
       "levels": {
@@ -976,7 +895,6 @@
     },
     {
       "id": 401006,
-      "nameId": 2099,
       "band": "millsage",
       "category": "오리지널",
       "levels": {
@@ -988,7 +906,6 @@
     },
     {
       "id": 402001,
-      "nameId": 2081,
       "band": "millsage",
       "category": "커버",
       "levels": {
@@ -1000,7 +917,6 @@
     },
     {
       "id": 402002,
-      "nameId": 2082,
       "band": "millsage",
       "category": "커버",
       "levels": {
@@ -1012,7 +928,6 @@
     },
     {
       "id": 402003,
-      "nameId": 2083,
       "band": "millsage",
       "category": "커버",
       "levels": {
@@ -1024,7 +939,6 @@
     },
     {
       "id": 402004,
-      "nameId": 2084,
       "band": "millsage",
       "category": "커버",
       "levels": {
@@ -1036,7 +950,6 @@
     },
     {
       "id": 402005,
-      "nameId": 2085,
       "band": "millsage",
       "category": "커버",
       "levels": {
@@ -1048,7 +961,6 @@
     },
     {
       "id": 402006,
-      "nameId": 2100,
       "band": "millsage",
       "category": "커버",
       "levels": {
@@ -1060,7 +972,6 @@
     },
     {
       "id": 501001,
-      "nameId": 2059,
       "band": "일가 Dumb Rock!",
       "category": "오리지널",
       "levels": {
@@ -1072,7 +983,6 @@
     },
     {
       "id": 501002,
-      "nameId": 2060,
       "band": "일가 Dumb Rock!",
       "category": "오리지널",
       "levels": {
@@ -1084,7 +994,6 @@
     },
     {
       "id": 501003,
-      "nameId": 2061,
       "band": "일가 Dumb Rock!",
       "category": "오리지널",
       "levels": {
@@ -1096,7 +1005,6 @@
     },
     {
       "id": 501004,
-      "nameId": 2062,
       "band": "일가 Dumb Rock!",
       "category": "오리지널",
       "levels": {
@@ -1108,7 +1016,6 @@
     },
     {
       "id": 501005,
-      "nameId": 2063,
       "band": "일가 Dumb Rock!",
       "category": "오리지널",
       "levels": {
@@ -1120,7 +1027,6 @@
     },
     {
       "id": 502001,
-      "nameId": 2086,
       "band": "일가 Dumb Rock!",
       "category": "커버",
       "levels": {
@@ -1132,7 +1038,6 @@
     },
     {
       "id": 502002,
-      "nameId": 2087,
       "band": "일가 Dumb Rock!",
       "category": "커버",
       "levels": {
@@ -1144,7 +1049,6 @@
     },
     {
       "id": 502003,
-      "nameId": 2088,
       "band": "일가 Dumb Rock!",
       "category": "커버",
       "levels": {
@@ -1156,7 +1060,6 @@
     },
     {
       "id": 502004,
-      "nameId": 2089,
       "band": "일가 Dumb Rock!",
       "category": "커버",
       "levels": {
@@ -1168,7 +1071,6 @@
     },
     {
       "id": 502005,
-      "nameId": 2090,
       "band": "일가 Dumb Rock!",
       "category": "커버",
       "levels": {
@@ -1180,7 +1082,6 @@
     },
     {
       "id": 502006,
-      "nameId": 2094,
       "band": "일가 Dumb Rock!",
       "category": "커버",
       "levels": {
@@ -1192,7 +1093,6 @@
     },
     {
       "id": 601001,
-      "nameId": 2064,
       "band": "CRYCHIC",
       "category": "오리지널",
       "levels": {
@@ -1205,504 +1105,504 @@
   ],
   "strings": [
     {
-      "id": 2001,
+      "id": 101001,
       "original": "迷星叫",
       "translated": "헤매는 노래"
     },
     {
-      "id": 2002,
+      "id": 101002,
       "original": "壱雫空",
       "translated": "한 방울"
     },
     {
-      "id": 2003,
+      "id": 101003,
       "original": "碧天伴走",
       "translated": "벽천반주"
     },
     {
-      "id": 2004,
+      "id": 101004,
       "original": "影色舞",
       "translated": "실루엣 댄스"
     },
     {
-      "id": 2005,
+      "id": 101005,
       "original": "潜在表明",
       "translated": "잠재표명"
     },
     {
-      "id": 2006,
+      "id": 101006,
       "original": "音一会",
       "translated": "음일회"
     },
     {
-      "id": 2007,
+      "id": 101007,
       "original": "春日影",
       "translated": "봄볕(MyGO!!!!! ver.)"
     },
     {
-      "id": 2008,
+      "id": 101008,
       "original": "詩超絆",
       "translated": "시초반"
     },
     {
-      "id": 2009,
+      "id": 101009,
       "original": "迷路日々",
       "translated": "멜로디"
     },
     {
-      "id": 2010,
+      "id": 101010,
       "original": "無路矢",
       "translated": "봉화"
     },
     {
-      "id": 2011,
+      "id": 101011,
       "original": "名無声",
       "translated": "명무성"
     },
     {
-      "id": 2012,
+      "id": 101012,
       "original": "歩拾道",
       "translated": "스피드"
     },
     {
-      "id": 2013,
+      "id": 101013,
       "original": "端程山",
       "translated": "파노라마"
     },
     {
-      "id": 2014,
+      "id": 101014,
       "original": "砂寸奏",
       "translated": "방랑"
     },
     {
-      "id": 2015,
+      "id": 101015,
       "original": "焚音打",
       "translated": "불씨"
     },
     {
-      "id": 2016,
+      "id": 101016,
       "original": "聿日箋秋",
       "translated": "일일천추"
     },
     {
-      "id": 2017,
+      "id": 101017,
       "original": "証命讃歌",
       "translated": "증명찬가"
     },
     {
-      "id": 2018,
+      "id": 101018,
       "original": "往欄印",
       "translated": "왕래"
     },
     {
-      "id": 2019,
-      "original": "Ave Mujica",
-      "translated": null
-    },
-    {
-      "id": 2020,
-      "original": "KiLLKiSS",
-      "translated": null
-    },
-    {
-      "id": 2021,
-      "original": "Imprisoned XII",
-      "translated": null
-    },
-    {
-      "id": 2022,
-      "original": "Crucifix X",
-      "translated": null
-    },
-    {
-      "id": 2023,
-      "original": "八芒星ダンス",
-      "translated": "팔망성 댄스"
-    },
-    {
-      "id": 2024,
-      "original": "顔",
-      "translated": "얼굴"
-    },
-    {
-      "id": 2025,
-      "original": "天球のMúsica",
-      "translated": "하늘의 Música"
-    },
-    {
-      "id": 2026,
-      "original": "Symbol I : △",
-      "translated": null
-    },
-    {
-      "id": 2027,
-      "original": "Symbol II : 🜁",
-      "translated": null
-    },
-    {
-      "id": 2028,
-      "original": "Symbol III : ▽",
-      "translated": null
-    },
-    {
-      "id": 2029,
-      "original": "Symbol IV : 🜃",
-      "translated": null
-    },
-    {
-      "id": 2030,
-      "original": "Ether",
-      "translated": null
-    },
-    {
-      "id": 2031,
-      "original": "黒のバースデイ",
-      "translated": "검은 버스데이"
-    },
-    {
-      "id": 2032,
-      "original": "Choir ‘S’ Choir",
-      "translated": null
-    },
-    {
-      "id": 2033,
-      "original": "Mas?uerade Rhapsody Re?uest",
-      "translated": null
-    },
-    {
-      "id": 2034,
-      "original": "碧い瞳の中に",
-      "translated": "in your blue eyes"
-    },
-    {
-      "id": 2035,
-      "original": "The Whole Blue World",
-      "translated": null
-    },
-    {
-      "id": 2036,
-      "original": "神の名を",
-      "translated": "신의 이름을"
-    },
-    {
-      "id": 2037,
-      "original": "✞animaるパーティ✞開催中✞",
-      "translated": "✞anima루 파티✞개최중✞"
-    },
-    {
-      "id": 2038,
-      "original": "エンプティパペット",
-      "translated": "엠티 퍼펫"
-    },
-    {
-      "id": 2039,
-      "original": "限界現実サバイブ天使",
-      "translated": "한계 현실 서바이브 천사"
-    },
-    {
-      "id": 2040,
-      "original": "ビッグマウス",
-      "translated": "빅 마우스"
-    },
-    {
-      "id": 2041,
-      "original": "夢現妄想世界",
-      "translated": "MUGEN MY WORLD"
-    },
-    {
-      "id": 2042,
-      "original": "コハク",
-      "translated": "코하쿠"
-    },
-    {
-      "id": 2043,
-      "original": "これはぼくたちの生存のあらすじ",
-      "translated": "이것은 우리들이 살아남는 줄거리"
-    },
-    {
-      "id": 2044,
-      "original": "うちゅうのふしぎ",
-      "translated": "우주의 신비"
-    },
-    {
-      "id": 2045,
-      "original": "真夜中遊園地",
-      "translated": "한밤중 유원지"
-    },
-    {
-      "id": 2046,
-      "original": "チューニング",
-      "translated": "튜닝"
-    },
-    {
-      "id": 2047,
-      "original": "超惑星Xへの旅",
-      "translated": "초행성 X로의 여행"
-    },
-    {
-      "id": 2048,
-      "original": "TearJerker",
-      "translated": null
-    },
-    {
-      "id": 2049,
-      "original": "Face The Next",
-      "translated": null
-    },
-    {
-      "id": 2050,
-      "original": "in my words",
-      "translated": null
-    },
-    {
-      "id": 2051,
-      "original": "愛は衝動",
-      "translated": "사랑은 충동"
-    },
-    {
-      "id": 2052,
-      "original": "夢我夢中",
-      "translated": "꿈에 푹 빠져"
-    },
-    {
-      "id": 2053,
-      "original": "新人類は仮想世界の夢を見るか?",
-      "translated": "뉴타입은 버츄얼의 꿈을 꾸는가?"
-    },
-    {
-      "id": 2054,
-      "original": "起死開戦",
-      "translated": "기사개전"
-    },
-    {
-      "id": 2055,
-      "original": "カーネーションの咲く日に",
-      "translated": "On the Day the Carnations Bloom"
-    },
-    {
-      "id": 2056,
-      "original": "鳴らす",
-      "translated": "Narasu"
-    },
-    {
-      "id": 2057,
-      "original": "everscape",
-      "translated": null
-    },
-    {
-      "id": 2058,
-      "original": "Odd Dice",
-      "translated": null
-    },
-    {
-      "id": 2059,
-      "original": "ホーミー・タイッ！！",
-      "translated": "호미 타이!!"
-    },
-    {
-      "id": 2060,
-      "original": "ピースフル・ピーシーズ！",
-      "translated": "Peaceful Pieces!"
-    },
-    {
-      "id": 2061,
-      "original": "Keep on Riddim",
-      "translated": null
-    },
-    {
-      "id": 2062,
-      "original": "ジャイアント・キラー・チューン",
-      "translated": "Giant  Killer Tune"
-    },
-    {
-      "id": 2063,
-      "original": "アイライク・ユアライク",
-      "translated": "I like your like"
-    },
-    {
-      "id": 2064,
-      "original": "春日影",
-      "translated": "봄볕"
-    },
-    {
-      "id": 2065,
-      "original": "ないものねだり",
-      "translated": "생떼부리기"
-    },
-    {
-      "id": 2066,
-      "original": "青春コンプレックス",
-      "translated": "청춘 콤플렉스"
-    },
-    {
-      "id": 2067,
-      "original": "シャルル",
-      "translated": "샤를"
-    },
-    {
-      "id": 2068,
-      "original": "ホワイトノイズ",
-      "translated": "White Noise"
-    },
-    {
-      "id": 2069,
-      "original": "空に歌えば",
-      "translated": "하늘에 노래하면"
-    },
-    {
-      "id": 2070,
-      "original": "過去を喰らう",
-      "translated": null
-    },
-    {
-      "id": 2071,
-      "original": "堕天",
-      "translated": "DATEN"
-    },
-    {
-      "id": 2072,
-      "original": "残酷な天使のテーゼ",
-      "translated": "잔혹한 천사의 테제"
-    },
-    {
-      "id": 2073,
-      "original": "暗黒天国",
-      "translated": "암흑천국"
-    },
-    {
-      "id": 2074,
-      "original": "KINGS",
-      "translated": null
-    },
-    {
-      "id": 2075,
-      "original": "ファタール",
-      "translated": "Fatal"
-    },
-    {
-      "id": 2076,
-      "original": "オリオンをなぞる",
-      "translated": "Orion wo Nazoru"
-    },
-    {
-      "id": 2077,
-      "original": "唱",
-      "translated": "쇼"
-    },
-    {
-      "id": 2078,
-      "original": "UNDEAD",
-      "translated": null
-    },
-    {
-      "id": 2079,
-      "original": "六兆年と一夜物語",
-      "translated": "육조 년과 하룻밤 이야기"
-    },
-    {
-      "id": 2080,
-      "original": "ちゅ、多様性。",
-      "translated": "츄, 다양성."
-    },
-    {
-      "id": 2081,
-      "original": "ロウワー",
-      "translated": "로워"
-    },
-    {
-      "id": 2082,
-      "original": "Pretender",
-      "translated": null
-    },
-    {
-      "id": 2083,
-      "original": "unravel",
-      "translated": null
-    },
-    {
-      "id": 2084,
-      "original": "青のすみか",
-      "translated": "우리들의 푸르름이 있는 곳"
-    },
-    {
-      "id": 2085,
-      "original": "Stellar Stellar",
-      "translated": null
-    },
-    {
-      "id": 2086,
-      "original": "イケナイ太陽",
-      "translated": "Ikenai Taiyou"
-    },
-    {
-      "id": 2087,
-      "original": "革命道中",
-      "translated": "혁명도중"
-    },
-    {
-      "id": 2088,
-      "original": "Mela!",
-      "translated": null
-    },
-    {
-      "id": 2089,
-      "original": "サムライハート(Some Like It Hot!!)",
-      "translated": "사무라이 하트(Some Like It Hot!!)"
-    },
-    {
-      "id": 2090,
-      "original": "微笑みの爆弾",
-      "translated": "Hohoemi no Bakudan"
-    },
-    {
-      "id": 2091,
-      "original": "Abracadabra",
-      "translated": null
-    },
-    {
-      "id": 2092,
-      "original": "ノンブレス・オブリージュ",
-      "translated": "논브레스 오블리주"
-    },
-    {
-      "id": 2093,
-      "original": "怪物",
-      "translated": "KAIBUTSU"
-    },
-    {
-      "id": 2094,
-      "original": "ハレ晴レユカイ",
-      "translated": "Hare Hare Yukai"
-    },
-    {
-      "id": 2095,
-      "original": "ふたつの月 ~Deep Into The Forest~",
-      "translated": "두개의 달 ~Deep Into The Forest~"
-    },
-    {
-      "id": 2096,
+      "id": 101019,
       "original": "世点彩",
       "translated": "세피아"
     },
     {
-      "id": 2097,
-      "original": "KEEP ON",
-      "translated": "KEEP ON"
-    },
-    {
-      "id": 2098,
+      "id": 101020,
       "original": "回層浮",
       "translated": "회상"
     },
     {
-      "id": 2099,
+      "id": 102001,
+      "original": "ないものねだり",
+      "translated": "생떼부리기"
+    },
+    {
+      "id": 102002,
+      "original": "青春コンプレックス",
+      "translated": "청춘 콤플렉스"
+    },
+    {
+      "id": 102003,
+      "original": "シャルル",
+      "translated": "샤를"
+    },
+    {
+      "id": 102004,
+      "original": "ホワイトノイズ",
+      "translated": "White Noise"
+    },
+    {
+      "id": 102005,
+      "original": "空に歌えば",
+      "translated": "하늘에 노래하면"
+    },
+    {
+      "id": 102006,
+      "original": "過去を喰らう",
+      "translated": null
+    },
+    {
+      "id": 102007,
+      "original": "ノンブレス・オブリージュ",
+      "translated": "논브레스 오블리주"
+    },
+    {
+      "id": 201001,
+      "original": "Ave Mujica",
+      "translated": null
+    },
+    {
+      "id": 201002,
+      "original": "KiLLKiSS",
+      "translated": null
+    },
+    {
+      "id": 201003,
+      "original": "Imprisoned XII",
+      "translated": null
+    },
+    {
+      "id": 201004,
+      "original": "Crucifix X",
+      "translated": null
+    },
+    {
+      "id": 201005,
+      "original": "八芒星ダンス",
+      "translated": "팔망성 댄스"
+    },
+    {
+      "id": 201006,
+      "original": "顔",
+      "translated": "얼굴"
+    },
+    {
+      "id": 201007,
+      "original": "天球のMúsica",
+      "translated": "하늘의 Música"
+    },
+    {
+      "id": 201008,
+      "original": "Symbol I : △",
+      "translated": null
+    },
+    {
+      "id": 201009,
+      "original": "Symbol II : 🜁",
+      "translated": null
+    },
+    {
+      "id": 201010,
+      "original": "Symbol III : ▽",
+      "translated": null
+    },
+    {
+      "id": 201011,
+      "original": "Symbol IV : 🜃",
+      "translated": null
+    },
+    {
+      "id": 201012,
+      "original": "Ether",
+      "translated": null
+    },
+    {
+      "id": 201013,
+      "original": "黒のバースデイ",
+      "translated": "검은 버스데이"
+    },
+    {
+      "id": 201014,
+      "original": "Choir ‘S’ Choir",
+      "translated": null
+    },
+    {
+      "id": 201015,
+      "original": "Mas?uerade Rhapsody Re?uest",
+      "translated": null
+    },
+    {
+      "id": 201016,
+      "original": "碧い瞳の中に",
+      "translated": "in your blue eyes"
+    },
+    {
+      "id": 201017,
+      "original": "The Whole Blue World",
+      "translated": null
+    },
+    {
+      "id": 201018,
+      "original": "神の名を",
+      "translated": "신의 이름을"
+    },
+    {
+      "id": 201019,
+      "original": "ふたつの月 ~Deep Into The Forest~",
+      "translated": "두개의 달 ~Deep Into The Forest~"
+    },
+    {
+      "id": 202001,
+      "original": "堕天",
+      "translated": "DATEN"
+    },
+    {
+      "id": 202002,
+      "original": "残酷な天使のテーゼ",
+      "translated": "잔혹한 천사의 테제"
+    },
+    {
+      "id": 202003,
+      "original": "暗黒天国",
+      "translated": "암흑천국"
+    },
+    {
+      "id": 202004,
+      "original": "KINGS",
+      "translated": null
+    },
+    {
+      "id": 202005,
+      "original": "ファタール",
+      "translated": "Fatal"
+    },
+    {
+      "id": 202006,
+      "original": "Abracadabra",
+      "translated": null
+    },
+    {
+      "id": 202007,
+      "original": "怪物",
+      "translated": "KAIBUTSU"
+    },
+    {
+      "id": 301001,
+      "original": "✞animaるパーティ✞開催中✞",
+      "translated": "✞anima루 파티✞개최중✞"
+    },
+    {
+      "id": 301002,
+      "original": "エンプティパペット",
+      "translated": "엠티 퍼펫"
+    },
+    {
+      "id": 301003,
+      "original": "限界現実サバイブ天使",
+      "translated": "한계 현실 서바이브 천사"
+    },
+    {
+      "id": 301004,
+      "original": "ビッグマウス",
+      "translated": "빅 마우스"
+    },
+    {
+      "id": 301005,
+      "original": "夢現妄想世界",
+      "translated": "MUGEN MY WORLD"
+    },
+    {
+      "id": 301006,
+      "original": "コハク",
+      "translated": "코하쿠"
+    },
+    {
+      "id": 301007,
+      "original": "これはぼくたちの生存のあらすじ",
+      "translated": "이것은 우리들이 살아남는 줄거리"
+    },
+    {
+      "id": 301008,
+      "original": "うちゅうのふしぎ",
+      "translated": "우주의 신비"
+    },
+    {
+      "id": 301009,
+      "original": "真夜中遊園地",
+      "translated": "한밤중 유원지"
+    },
+    {
+      "id": 301010,
+      "original": "チューニング",
+      "translated": "튜닝"
+    },
+    {
+      "id": 301011,
+      "original": "超惑星Xへの旅",
+      "translated": "초행성 X로의 여행"
+    },
+    {
+      "id": 301012,
+      "original": "TearJerker",
+      "translated": null
+    },
+    {
+      "id": 301013,
+      "original": "Face The Next",
+      "translated": null
+    },
+    {
+      "id": 301014,
+      "original": "in my words",
+      "translated": null
+    },
+    {
+      "id": 301015,
+      "original": "愛は衝動",
+      "translated": "사랑은 충동"
+    },
+    {
+      "id": 301016,
+      "original": "夢我夢中",
+      "translated": "꿈에 푹 빠져"
+    },
+    {
+      "id": 301017,
+      "original": "新人類は仮想世界の夢を見るか?",
+      "translated": "뉴타입은 버츄얼의 꿈을 꾸는가?"
+    },
+    {
+      "id": 301018,
+      "original": "KEEP ON",
+      "translated": "KEEP ON"
+    },
+    {
+      "id": 302001,
+      "original": "オリオンをなぞる",
+      "translated": "Orion wo Nazoru"
+    },
+    {
+      "id": 302002,
+      "original": "唱",
+      "translated": "쇼"
+    },
+    {
+      "id": 302003,
+      "original": "UNDEAD",
+      "translated": null
+    },
+    {
+      "id": 302004,
+      "original": "六兆年と一夜物語",
+      "translated": "육조 년과 하룻밤 이야기"
+    },
+    {
+      "id": 302005,
+      "original": "ちゅ、多様性。",
+      "translated": "츄, 다양성."
+    },
+    {
+      "id": 401001,
+      "original": "起死開戦",
+      "translated": "기사개전"
+    },
+    {
+      "id": 401002,
+      "original": "カーネーションの咲く日に",
+      "translated": "On the Day the Carnations Bloom"
+    },
+    {
+      "id": 401003,
+      "original": "鳴らす",
+      "translated": "Narasu"
+    },
+    {
+      "id": 401004,
+      "original": "everscape",
+      "translated": null
+    },
+    {
+      "id": 401005,
+      "original": "Odd Dice",
+      "translated": null
+    },
+    {
+      "id": 401006,
       "original": "反照は背理",
       "translated": "Reflection Implies a Contradiction"
     },
     {
-      "id": 2100,
+      "id": 402001,
+      "original": "ロウワー",
+      "translated": "로워"
+    },
+    {
+      "id": 402002,
+      "original": "Pretender",
+      "translated": null
+    },
+    {
+      "id": 402003,
+      "original": "unravel",
+      "translated": null
+    },
+    {
+      "id": 402004,
+      "original": "青のすみか",
+      "translated": "우리들의 푸르름이 있는 곳"
+    },
+    {
+      "id": 402005,
+      "original": "Stellar Stellar",
+      "translated": null
+    },
+    {
+      "id": 402006,
       "original": "ドラマツルギー",
       "translated": "드라마트루기"
+    },
+    {
+      "id": 501001,
+      "original": "ホーミー・タイッ！！",
+      "translated": "호미 타이!!"
+    },
+    {
+      "id": 501002,
+      "original": "ピースフル・ピーシーズ！",
+      "translated": "Peaceful Pieces!"
+    },
+    {
+      "id": 501003,
+      "original": "Keep on Riddim",
+      "translated": null
+    },
+    {
+      "id": 501004,
+      "original": "ジャイアント・キラー・チューン",
+      "translated": "Giant  Killer Tune"
+    },
+    {
+      "id": 501005,
+      "original": "アイライク・ユアライク",
+      "translated": "I like your like"
+    },
+    {
+      "id": 502001,
+      "original": "イケナイ太陽",
+      "translated": "Ikenai Taiyou"
+    },
+    {
+      "id": 502002,
+      "original": "革命道中",
+      "translated": "혁명도중"
+    },
+    {
+      "id": 502003,
+      "original": "Mela!",
+      "translated": null
+    },
+    {
+      "id": 502004,
+      "original": "サムライハート(Some Like It Hot!!)",
+      "translated": "사무라이 하트(Some Like It Hot!!)"
+    },
+    {
+      "id": 502005,
+      "original": "微笑みの爆弾",
+      "translated": "Hohoemi no Bakudan"
+    },
+    {
+      "id": 502006,
+      "original": "ハレ晴レユカイ",
+      "translated": "Hare Hare Yukai"
+    },
+    {
+      "id": 601001,
+      "original": "春日影",
+      "translated": "봄볕"
     }
   ]
 }
