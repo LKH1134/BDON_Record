@@ -1,6 +1,6 @@
 # Songs 인덱스와 곡 분류
 
-## 2026-12-07 곡 이름을 Songs에 통합 (최신, `test`만 반영)
+## 2026-12-07 곡 이름을 Songs에 통합 (최신)
 
 사용자 요청으로 Strings 시트를 없애고 곡 이름을 Songs에 바로 넣었습니다. Songs는 `index / 원문 / 번역명 / 밴드 / 곡 분류 / Expert / Hard / Normal / Easy` 9열이며, 한 행에서 곡 ID와 곡명을 함께 봅니다. 기존 100곡의 원문·번역명·밴드·분류·레벨은 바뀌지 않았습니다. Info의 Strings 규칙 행은 `곡 이름 | Songs의 원문·번역명 열 | 번역명이 비어 있으면 원문 표시`로 바꿨습니다. 같은 날 먼저 `test`에 올린 `67af875`(Strings index를 곡 ID로 통일)는 이 작업의 중간 단계입니다.
 
@@ -9,7 +9,7 @@
 - 화면: `public/app.js`가 곡 객체의 `original`·`translated`를 바로 씁니다. API·D1 기록은 원래 곡 ID만 써서 DB migration은 필요 없습니다.
 - 테스트: 과거 ID 이전 테스트는 `migrations/0002_song_ids.sql`의 대응표 92개를 직접 읽습니다. 원문이 같은 「春日影」(`101007` MyGO!!!!!, `601001` CRYCHIC)은 곡 ID로 구분합니다.
 - 검증: 전체 테스트 60개(importer 4개 포함), Workers dry-run, Pages 빌드를 통과했습니다. 로컬 Pages 미리보기에서 100곡 이름 표시와 `드라마`·`ドラマ`·`春日影` 검색을 확인했습니다. 로그인·기록 편집 화면은 수동으로 확인하지 않았습니다(jsdom 테스트로만 검증).
-- `main` 병합·Workers 배포·Pages 배포는 하지 않았습니다. 운영은 아직 이전 카탈로그 형식(`nameId`·`strings`)입니다. 반영하려면 `test`를 `main`에 병합한 뒤 Workers를 배포해야 합니다(카탈로그가 Worker에 포함됨).
+- 병합·배포: `test`를 `8d0b17b`로 `main`에 병합(`--no-ff`)하고 병합본에서 전체 테스트 60개·Workers dry-run을 다시 통과했습니다. Workers 운영 버전은 `d10ee1b0-d2ed-4154-991a-45818a38216d`이며 `8d0b17b`의 [Pages CI·배포](https://github.com/LKH1134/BDON_Record/actions/runs/47824629559)도 성공했습니다. 운영 `/api/catalog`·`/catalog.json`·`app.js`와 Pages `catalog.json`·`app.js`가 로컬과 일치합니다(카탈로그는 생성 시각, JS는 줄바꿈 정규화). 운영 `/`·`/api/me` 200, 비로그인 `/api/records` 401, 운영 화면의 100곡 이름 표시와 `ドラマ` 검색을 확인했습니다. DB migration·운영 기록 편집·로그인 UI 수동 검증은 하지 않았습니다. 문서 커밋 후 `test`를 `main`으로 fast-forward 동기화하며 최종 체크아웃은 `main`입니다.
 - 이후 신곡 규칙: 정식 곡 ID를 정하고 Songs에 원문·번역명을 포함한 한 줄만 추가합니다. 별도의 문자열 ID는 없습니다.
 
 이하 날짜별 기록은 당시 이력입니다. 현재 상태는 위 최신 기록을 우선합니다.
@@ -114,7 +114,7 @@ Ave Mujica 오리지널 범위는 `201001~201019`이며 다음 신규 순번은 
 | E | 곡 분류 | `오리지널` 또는 `커버` |
 | F~I | Expert / Hard / Normal / Easy | 기존 레벨 |
 
-2026-12-07(`test`)부터 `Strings` 시트와 `곡 이름 index` 열은 없고 곡명은 Songs에 있습니다. `songs` JSON 예:
+2026-12-07부터 `Strings` 시트와 `곡 이름 index` 열은 없고 곡명은 Songs에 있습니다. `songs` JSON 예:
 
 ```json
 {

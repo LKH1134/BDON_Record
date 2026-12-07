@@ -1,6 +1,12 @@
 # Cloudflare Workers + D1 실행·배포
 
-## 2026-12-07 드라마트루기 신곡 (최신)
+## 2026-12-07 곡 이름을 Songs에 통합 (최신)
+
+Strings 시트를 없애고 원문·번역명을 Songs에 합쳤습니다. Songs는 `index / 원문 / 번역명 / 밴드 / 곡 분류 / Expert / Hard / Normal / Easy` 9열이고 카탈로그 `songs`에 `original`·`translated`가 들어가며 `strings`·`nameId`는 없습니다. 기존 100곡의 이름·밴드·분류·레벨은 같습니다. `test`를 `8d0b17b`로 `main`에 병합하고 Workers 운영 버전 `d10ee1b0-d2ed-4154-991a-45818a38216d`으로 배포했습니다. [Pages CI·배포](https://github.com/LKH1134/BDON_Record/actions/runs/47824629559)도 성공했고 양쪽 공개 카탈로그·`app.js`가 로컬과 일치합니다. DB migration은 필요 없었습니다.
+
+이하 날짜별 기록은 당시 이력입니다. 현재 상태는 위 최신 기록을 우선합니다.
+
+## 2026-12-07 드라마트루기 신곡
 
 2026-12-07: millsage 커버 「ドラマツルギー / 드라마트루기」를 정식 ID `402006`(임시 `992001`)·문자열 `2100`, Expert / Hard / Normal / Easy `26 / 18 / 13 / 8`로 추가했습니다. 현재 100곡·100개 문자열·400차트, 오리지널 69곡·커버 31곡입니다. 기존 99곡·문자열과 레이팅 계산은 그대로입니다. Songs를 ID 오름차순으로 정렬하고 Info의 millsage 커버 범위(`402001~402006`)와 곡 수를 갱신했습니다. 입력 원본은 `.local/patch-261207/Data-user-input.xlsx`에 보관합니다.
 
@@ -73,7 +79,7 @@ Workers 운영 버전 `790117f7-df2e-4091-b8b3-0fa02b351abf`, D1 migration `0001
 | D1 Database ID | `5e15c295-24e9-443d-b9f6-fedc67fd3e87` |
 | 바인딩 | D1 `DB`, 정적 자산 `ASSETS` |
 | 설정 / API | `wrangler.jsonc` / `worker/index.mjs` |
-| Workers 버전 | `64b6704f-113a-4398-a520-93735d86a938` |
+| Workers 버전 | `d10ee1b0-d2ed-4154-991a-45818a38216d` |
 | 적용된 migration | `0001_accounts.sql`, `0002_song_ids.sql` |
 | 기록 점검 모드 | `RECORDS_MAINTENANCE=0` (해제) |
 

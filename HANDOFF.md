@@ -1,6 +1,6 @@
 # BDON Record 인계
 
-## 2026-12-07 곡 이름을 Songs에 통합 (최신, `test`만 반영)
+## 2026-12-07 곡 이름을 Songs에 통합 (최신)
 
 사용자 요청으로 Strings 시트를 없애고 곡 이름을 Songs에 바로 넣었습니다. Songs는 `index / 원문 / 번역명 / 밴드 / 곡 분류 / Expert / Hard / Normal / Easy` 9열이며, 한 행에서 곡 ID와 곡명을 함께 봅니다. 기존 100곡의 원문·번역명·밴드·분류·레벨은 바뀌지 않았습니다. Info의 Strings 규칙 행은 `곡 이름 | Songs의 원문·번역명 열 | 번역명이 비어 있으면 원문 표시`로 바꿨습니다. 같은 날 먼저 `test`에 올린 `67af875`(Strings index를 곡 ID로 통일)는 이 작업의 중간 단계입니다.
 
@@ -9,7 +9,7 @@
 - 화면: `public/app.js`가 곡 객체의 `original`·`translated`를 바로 씁니다. API·D1 기록은 원래 곡 ID만 써서 DB migration은 필요 없습니다.
 - 테스트: 과거 ID 이전 테스트는 `migrations/0002_song_ids.sql`의 대응표 92개를 직접 읽습니다. 원문이 같은 「春日影」(`101007` MyGO!!!!!, `601001` CRYCHIC)은 곡 ID로 구분합니다.
 - 검증: 전체 테스트 60개(importer 4개 포함), Workers dry-run, Pages 빌드를 통과했습니다. 로컬 Pages 미리보기에서 100곡 이름 표시와 `드라마`·`ドラマ`·`春日影` 검색을 확인했습니다. 로그인·기록 편집 화면은 수동으로 확인하지 않았습니다(jsdom 테스트로만 검증).
-- `main` 병합·Workers 배포·Pages 배포는 하지 않았습니다. 운영은 아직 이전 카탈로그 형식(`nameId`·`strings`)입니다. 반영하려면 `test`를 `main`에 병합한 뒤 Workers를 배포해야 합니다(카탈로그가 Worker에 포함됨).
+- 병합·배포: `test`를 `8d0b17b`로 `main`에 병합(`--no-ff`)하고 병합본에서 전체 테스트 60개·Workers dry-run을 다시 통과했습니다. Workers 운영 버전은 `d10ee1b0-d2ed-4154-991a-45818a38216d`이며 `8d0b17b`의 [Pages CI·배포](https://github.com/LKH1134/BDON_Record/actions/runs/47824629559)도 성공했습니다. 운영 `/api/catalog`·`/catalog.json`·`app.js`와 Pages `catalog.json`·`app.js`가 로컬과 일치합니다(카탈로그는 생성 시각, JS는 줄바꿈 정규화). 운영 `/`·`/api/me` 200, 비로그인 `/api/records` 401, 운영 화면의 100곡 이름 표시와 `ドラマ` 검색을 확인했습니다. DB migration·운영 기록 편집·로그인 UI 수동 검증은 하지 않았습니다. 문서 커밋 후 `test`를 `main`으로 fast-forward 동기화하며 최종 체크아웃은 `main`입니다.
 - 이후 신곡 규칙: 정식 곡 ID를 정하고 Songs에 원문·번역명을 포함한 한 줄만 추가합니다. 별도의 문자열 ID는 없습니다.
 
 이하 날짜별 기록은 당시 이력입니다. 현재 상태는 위 최신 기록을 우선합니다.
@@ -108,11 +108,11 @@ Songs를 ID 오름차순으로 정렬하고 Info의 무겐다이 뮤타입 오�
 | 주 운영 페이지 | <https://bdon-record.kh12.workers.dev> — 화면·API, D1 계정·기록 저장 |
 | GitHub Pages | <https://lkh1134.github.io/BDON_Record/> — 읽기 전용 악곡 미리보기 |
 | 저장소 | <https://github.com/LKH1134/BDON_Record>, 공개 기준 `main` |
-| Workers 버전 | `64b6704f-113a-4398-a520-93735d86a938` |
-| 카탈로그 | 100곡·100개 문자열·400차트, 오리지널 69곡·커버 31곡 |
+| Workers 버전 | `d10ee1b0-d2ed-4154-991a-45818a38216d` |
+| 카탈로그 | 100곡·400차트, 오리지널 69곡·커버 31곡, 곡명은 Songs 원문·번역명 열 |
 | D1 migration | `0001_accounts.sql`, `0002_song_ids.sql` 적용 완료 |
 | 기록 점검 모드 | 해제, `RECORDS_MAINTENANCE=0` |
-| 최근 전체 테스트 | 2026-12-07 `4da45b1` 기준: 60개 통과, importer 4개·Workers dry-run 통과 |
+| 최근 전체 테스트 | 2026-12-07 `8d0b17b` 기준: 60개 통과, Workers dry-run 통과 |
 | 최신 신곡 Pages 배포 확인 | `4da45b1`의 [Pages 배포](https://github.com/LKH1134/BDON_Record/actions/runs/47822164381) 후 공개 카탈로그 100곡 일치 |
 
 Workers의 Git 자동 배포 연결 여부는 확인되지 않았습니다. 실제 운영 업데이트는 CLI 배포로 완료했으며, `main` 푸시는 Pages workflow를 실행합니다.
@@ -188,7 +188,7 @@ Workers의 Git 자동 배포 연결 여부는 확인되지 않았습니다. 실�
 - 행·메인·상세 합계는 공통 계산을 사용합니다. 전체 레이팅은 필터·검색·선택 난이도에 영향을 받지 않습니다.
 - 체크 변경은 임시 편집이며 저장 시 변경분을 PUT 한 번으로 보냅니다. 취소·무변경은 요청하지 않고 실패 시 임시 변경을 유지합니다.
 - 클리어 집계에는 FC·AP, FC에는 AP를 포함합니다. 기록 필터는 선택 상태와 정확히 일치합니다.
-- 발급한 6자리 곡 ID를 재사용하거나 다시 매기지 않습니다. (`test` 기준) 곡 이름은 Songs의 원문·번역명 열에 둡니다. 실제 밴드명을 유지하고 CRYCHIC은 밴드 필터에서만 기타로 묶습니다.
+- 발급한 6자리 곡 ID를 재사용하거나 다시 매기지 않습니다. 곡 이름은 Songs의 원문·번역명 열에 둡니다. 실제 밴드명을 유지하고 CRYCHIC은 밴드 필터에서만 기타로 묶습니다.
 - 제목 `기록 저장소`, 네이비·블루 테마, 흰 로고 액자와 블루 테두리, 레이팅 위치를 유지합니다.
 
 ## 다음 개발·공개 반영

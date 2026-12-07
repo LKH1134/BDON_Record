@@ -1,6 +1,6 @@
 # 개발 및 운영 인계
 
-## 2026-12-07 곡 이름을 Songs에 통합 (최신, `test`만 반영)
+## 2026-12-07 곡 이름을 Songs에 통합 (최신)
 
 사용자 요청으로 Strings 시트를 없애고 곡 이름을 Songs에 바로 넣었습니다. Songs는 `index / 원문 / 번역명 / 밴드 / 곡 분류 / Expert / Hard / Normal / Easy` 9열이며, 한 행에서 곡 ID와 곡명을 함께 봅니다. 기존 100곡의 원문·번역명·밴드·분류·레벨은 바뀌지 않았습니다. Info의 Strings 규칙 행은 `곡 이름 | Songs의 원문·번역명 열 | 번역명이 비어 있으면 원문 표시`로 바꿨습니다. 같은 날 먼저 `test`에 올린 `67af875`(Strings index를 곡 ID로 통일)는 이 작업의 중간 단계입니다.
 
@@ -9,7 +9,7 @@
 - 화면: `public/app.js`가 곡 객체의 `original`·`translated`를 바로 씁니다. API·D1 기록은 원래 곡 ID만 써서 DB migration은 필요 없습니다.
 - 테스트: 과거 ID 이전 테스트는 `migrations/0002_song_ids.sql`의 대응표 92개를 직접 읽습니다. 원문이 같은 「春日影」(`101007` MyGO!!!!!, `601001` CRYCHIC)은 곡 ID로 구분합니다.
 - 검증: 전체 테스트 60개(importer 4개 포함), Workers dry-run, Pages 빌드를 통과했습니다. 로컬 Pages 미리보기에서 100곡 이름 표시와 `드라마`·`ドラマ`·`春日影` 검색을 확인했습니다. 로그인·기록 편집 화면은 수동으로 확인하지 않았습니다(jsdom 테스트로만 검증).
-- `main` 병합·Workers 배포·Pages 배포는 하지 않았습니다. 운영은 아직 이전 카탈로그 형식(`nameId`·`strings`)입니다. 반영하려면 `test`를 `main`에 병합한 뒤 Workers를 배포해야 합니다(카탈로그가 Worker에 포함됨).
+- 병합·배포: `test`를 `8d0b17b`로 `main`에 병합(`--no-ff`)하고 병합본에서 전체 테스트 60개·Workers dry-run을 다시 통과했습니다. Workers 운영 버전은 `d10ee1b0-d2ed-4154-991a-45818a38216d`이며 `8d0b17b`의 [Pages CI·배포](https://github.com/LKH1134/BDON_Record/actions/runs/47824629559)도 성공했습니다. 운영 `/api/catalog`·`/catalog.json`·`app.js`와 Pages `catalog.json`·`app.js`가 로컬과 일치합니다(카탈로그는 생성 시각, JS는 줄바꿈 정규화). 운영 `/`·`/api/me` 200, 비로그인 `/api/records` 401, 운영 화면의 100곡 이름 표시와 `ドラマ` 검색을 확인했습니다. DB migration·운영 기록 편집·로그인 UI 수동 검증은 하지 않았습니다. 문서 커밋 후 `test`를 `main`으로 fast-forward 동기화하며 최종 체크아웃은 `main`입니다.
 - 이후 신곡 규칙: 정식 곡 ID를 정하고 Songs에 원문·번역명을 포함한 한 줄만 추가합니다. 별도의 문자열 ID는 없습니다.
 
 이하 날짜별 기록은 당시 이력입니다. 현재 상태는 위 최신 기록을 우선합니다.
@@ -204,11 +204,11 @@ npm test
 | `Songs` | D / E | 실제 밴드명 / 곡 분류 (`오리지널` / `커버`) |
 | `Songs` | F / G / H / I | Expert / Hard / Normal / Easy 레벨 |
 
-JSON의 `songs`는 `{ id, original, translated, band, category, levels }` 배열이며 `strings`는 없습니다(2026-12-07 `test`). `category`는 ID의 분류 자리와 일치해야 합니다. 번역명은 비어 있으면 `null`이며 UI가 원문을 대체 표시합니다. `source`는 `Data.xlsx`, `generatedAt`은 변환 시각입니다. 재변환하면 실제 데이터 변경이 없어도 `generatedAt`이 변경됩니다.
+JSON의 `songs`는 `{ id, original, translated, band, category, levels }` 배열이며 `strings`는 없습니다(2026-12-07). `category`는 ID의 분류 자리와 일치해야 합니다. 번역명은 비어 있으면 `null`이며 UI가 원문을 대체 표시합니다. `source`는 `Data.xlsx`, `generatedAt`은 변환 시각입니다. 재변환하면 실제 데이터 변경이 없어도 `generatedAt`이 변경됩니다.
 
-2026-12-07(`test`)부터 곡 이름은 Songs 행에 함께 있습니다. 아래의 별도 문자열 ID 설명은 그 전 이력입니다. 2026-10-28 `test`에서 곡 ID를 `밴드 2자리 + 분류 1자리 + 순번 3자리`로 개편하고 `main` 병합·운영 배포·D1 기록 이전을 완료했습니다. `xx1xxx`는 오리지널, `xx2xxx`는 커버이며 새 ID를 재사용하거나 기존 순번을 다시 매기지 않습니다. Strings ID는 유지했습니다. 이전 ID의 로컬 DB는 명시적인 기록 이전이 필요하며 [ID 규칙과 이전 절차](SONG_IDS.md)를 따릅니다. 외부 서비스의 곡 ID와 같은 번호라고 가정하지 않습니다. importer는 헤더·ID·밴드·분류 일치, 중복 ID·잘못된 문자열 참조·없는 밴드명·정수 범위를 벗어난 레벨을 거부합니다. 수식이 있다면 계산 결과 캐시가 필요하며 Python이 엑셀 수식을 다시 계산하지는 않습니다.
+2026-12-07부터 곡 이름은 Songs 행에 함께 있습니다. 아래의 별도 문자열 ID 설명은 그 전 이력입니다. 2026-10-28 `test`에서 곡 ID를 `밴드 2자리 + 분류 1자리 + 순번 3자리`로 개편하고 `main` 병합·운영 배포·D1 기록 이전을 완료했습니다. `xx1xxx`는 오리지널, `xx2xxx`는 커버이며 새 ID를 재사용하거나 기존 순번을 다시 매기지 않습니다. Strings ID는 유지했습니다. 이전 ID의 로컬 DB는 명시적인 기록 이전이 필요하며 [ID 규칙과 이전 절차](SONG_IDS.md)를 따릅니다. 외부 서비스의 곡 ID와 같은 번호라고 가정하지 않습니다. importer는 헤더·ID·밴드·분류 일치, 중복 ID·잘못된 문자열 참조·없는 밴드명·정수 범위를 벗어난 레벨을 거부합니다. 수식이 있다면 계산 결과 캐시가 필요하며 Python이 엑셀 수식을 다시 계산하지는 않습니다.
 
-시트 순서는 `Info`·`Songs`이며 importer는 시트 이름으로 Songs만 읽습니다(2026-12-07 `test`에서 Strings 시트 삭제). Info는 안내용입니다. 현재 100곡·400차트, 오리지널 69곡·커버 31곡이며 Songs는 ID 오름차순입니다. 곡 분류는 데이터에만 추가했고 화면의 분류 컬럼·필터는 구현하지 않았습니다.
+시트 순서는 `Info`·`Songs`이며 importer는 시트 이름으로 Songs만 읽습니다(2026-12-07 Strings 시트 삭제). Info는 안내용입니다. 현재 100곡·400차트, 오리지널 69곡·커버 31곡이며 Songs는 ID 오름차순입니다. 곡 분류는 데이터에만 추가했고 화면의 분류 컬럼·필터는 구현하지 않았습니다.
 
 ## 계정 및 기록 저장
 
