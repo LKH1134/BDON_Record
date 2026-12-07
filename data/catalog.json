@@ -1,6 +1,6 @@
 {
   "source": "Data.xlsx",
-  "generatedAt": "2026-11-29T23:16:42.696892+00:00",
+  "generatedAt": "2026-12-07T12:37:45.167364+00:00",
   "songs": [
     {
       "id": 101001,
@@ -1047,6 +1047,18 @@
       }
     },
     {
+      "id": 402006,
+      "nameId": 2100,
+      "band": "millsage",
+      "category": "커버",
+      "levels": {
+        "expert": 26,
+        "hard": 18,
+        "normal": 13,
+        "easy": 8
+      }
+    },
+    {
       "id": 501001,
       "nameId": 2059,
       "band": "일가 Dumb Rock!",
@@ -1686,6 +1698,11 @@
       "id": 2099,
       "original": "反照は背理",
       "translated": "Reflection Implies a Contradiction"
+    },
+    {
+      "id": 2100,
+      "original": "ドラマツルギー",
+      "translated": "드라마트루기"
     }
   ]
 }
