@@ -3,7 +3,11 @@ import { readFile } from 'node:fs/promises';
 import { calculateRating } from '../public/rating.js';
 
 const catalog = JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url), 'utf8'));
-const newIds = new Map(catalog.songs.map(song => [song.nameId - 1000, song.id]));
+// Legacy 4-digit IDs come from the applied migration, not from the catalog.
+const newIds = new Map([...(await readFile(new URL('../migrations/0002_song_ids.sql', import.meta.url), 'utf8'))
+  .matchAll(/\((\d{4}), (\d{6})\)/g)].map(([, oldId, newId]) => [Number(oldId), Number(newId)]));
+const oldIds = new Map([...newIds].map(([oldId, newId]) => [newId, oldId]));
+assert.equal(newIds.size, 92);
 
 // Run against temporary Node SQLite and real Workers D1 databases.
 export async function songMigrationContract({ execute, query, migrate, assertUnavailable }) {
@@ -34,7 +38,7 @@ export async function songMigrationContract({ execute, query, migrate, assertUna
     .sort((a,b)=>a.user_id-b.user_id || a.song_id-b.song_id || a.difficulty.localeCompare(b.difficulty));
   assert.deepEqual(records, expected);
   assert.equal(records.length, 737);
-  const legacySongs = catalog.songs.map(song=>({...song,id:song.nameId-1000}));
+  const legacySongs = catalog.songs.map(song=>({...song,id:oldIds.get(song.id) ?? song.id}));
   for (const userId of [7001,7002]) {
     const recordMap = rows=>new Map(rows.filter(r=>r.user_id===userId).map(r=>[`${r.song_id}:${r.difficulty}`,r.status]));
     assert.equal(calculateRating(catalog.songs,recordMap(records)),calculateRating(legacySongs,recordMap(before)));
