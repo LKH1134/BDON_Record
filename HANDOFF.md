@@ -1,6 +1,18 @@
 # BDON Record 인계
 
-## 2026-11-19 신곡 갱신 (최신)
+## 2026-11-30 신곡 갱신 (최신)
+
+2026-11-30: 신곡 두 곡을 추가했습니다. MyGO!!!!! 오리지널 「回層浮 / 회상」은 정식 ID `101020`(임시 `991001`)·문자열 `2098`, Expert / Hard / Normal / Easy `25 / 20 / 13 / 8`입니다. millsage 오리지널 「反照は背理 / Reflection Implies a Contradiction」은 정식 ID `401006`(임시 `991002`)·문자열 `2099`, `28 / 23 / 16 / 9`입니다. 현재 99곡·99개 문자열·396차트, 오리지널 69곡·커버 30곡입니다. 입력 원본에서 두 곡의 문자열은 `2097`·`2098`이었으나, 반영된 데이터는 기존 「KEEP ON」의 `2097`을 유지하고 신곡을 `2098`·`2099`로 배정했습니다. 입력 원본은 `.local/patch-261130/Data-user-input.xlsx`에 있습니다.
+
+데이터 커밋 `0ca1ac2`는 `test`를 거치지 않고 `main`에 직접 커밋·푸시됐습니다. Workers 운영 버전은 `31659ae6-73b1-45f9-95f4-94c043c1fde2`(2026-11-30 08:24 KST 배포, 1분 전 버전 `86600a29-5fb5-4b45-b60a-7696ff773307` 이후 재배포)이며 `0ca1ac2`의 [Pages CI·배포](https://github.com/LKH1134/BDON_Record/actions/runs/46322738740)도 성공했습니다. 당일 테스트·dry-run 실행 결과와 인계 문서 갱신은 기록되지 않았습니다.
+
+### 2026-12-07 인계 갱신
+
+11-30 작업이 인계 문서에 빠져 있어 문서만 갱신했습니다. 오늘 `main`(`0ca1ac2`)에서 전체 테스트 60개, importer 테스트 4개, Workers dry-run을 다시 실행해 모두 통과했습니다. 운영 Workers와 Pages의 카탈로그는 생성 시각을 빼면 로컬과 일치합니다(99곡). 운영 `/`·`/api/me`는 200, 비로그인 `/api/records`는 401입니다. 코드·이미지 자산 비교, DB migration, Workers 재배포, 운영 기록 편집, 모바일·로그인 UI 수동 검증은 하지 않았습니다. 문서 커밋을 푸시한 뒤 `test`를 `main`으로 fast-forward 동기화하며 최종 체크아웃은 `main`입니다.
+
+이하 날짜별 기록은 당시 이력입니다. 현재 상태는 위 최신 기록을 우선합니다.
+
+## 2026-11-19 신곡 갱신
 
 무겐다이 뮤타입 오리지널 「KEEP ON」을 정식 ID `301018`(임시 `991001`)·문자열 `2097`, Expert / Hard / Normal / Easy `25 / 16 / 12 / 7`로 추가했습니다. 현재 97곡·97개 문자열·388차트, 오리지널 67곡·커버 30곡입니다. 기존 96곡과 입력 원본의 Strings 전체를 보존했습니다.
 
@@ -24,7 +36,7 @@ Songs를 ID 오름차순으로 정렬하고 Info의 무겐다이 뮤타입 오�
 - 결과 인계 `6a772fc`의 [Pages CI·배포](https://github.com/LKH1134/BDON_Record/actions/runs/43235808484)가 성공했습니다. GitHub `main` README의 로컬 Git blob SHA 일치도 확인했습니다. 신곡 배포 단계에서 Workers·Pages의 96곡·96개 문자열·384차트, 전체 카탈로그·코드/이미지 10개 일치를 확인했습니다.
 - 전체 테스트 60개·Workers dry-run·공개 응답 및 자산 검증은 오늘 앞선 신곡 배포 단계의 결과입니다. 이번 마무리는 문서만 갱신하며 전체 테스트 재실행·Workers 재배포·DB migration을 하지 않습니다.
 - 마무리 시작 시 `main`·`test`·`origin/main`·`origin/test`가 모두 `6a772fc`이고 작업 트리가 깨끗했습니다. 마무리 문서도 커밋·푸시하고 양쪽 브랜치를 fast-forward 동기화하며 마지막 체크아웃은 `main`입니다. 다음 작업 시작 시 실제 Git 상태를 재확인합니다.
-- 남은 작업은 앨범 재킷 포함 여부, 곡 분류 표시·필터, UID 자동 불러오기, 로컬 계정의 D1 이관, 비밀번호 찾기·이메일 인증입니다. 우선순위는 미정이며 실제 Node 사용자 DB의 ID 이전은 별도 미수행 상태입니다.
+- 남은 작업(2026-11-12 당시)은 앨범 재킷 포함 여부, 곡 분류 표시·필터, UID 자동 불러오기, 로컬 계정의 D1 이관, 비밀번호 찾기·이메일 인증입니다. 우선순위는 미정이며 실제 Node 사용자 DB의 ID 이전은 별도 미수행 상태입니다.
 
 이하 날짜별 기록은 당시 이력입니다. 현재 상태는 위 최신 기록을 우선합니다.
 
@@ -72,12 +84,12 @@ Songs를 ID 오름차순으로 정렬하고 Info의 무겐다이 뮤타입 오�
 | 주 운영 페이지 | <https://bdon-record.kh12.workers.dev> — 화면·API, D1 계정·기록 저장 |
 | GitHub Pages | <https://lkh1134.github.io/BDON_Record/> — 읽기 전용 악곡 미리보기 |
 | 저장소 | <https://github.com/LKH1134/BDON_Record>, 공개 기준 `main` |
-| Workers 버전 | `7fbb7894-73cd-4a80-869c-9046ca17fec9` |
-| 카탈로그 | 97곡·97개 문자열·388차트, 오리지널 67곡·커버 30곡 |
+| Workers 버전 | `31659ae6-73b1-45f9-95f4-94c043c1fde2` |
+| 카탈로그 | 99곡·99개 문자열·396차트, 오리지널 69곡·커버 30곡 |
 | D1 migration | `0001_accounts.sql`, `0002_song_ids.sql` 적용 완료 |
 | 기록 점검 모드 | 해제, `RECORDS_MAINTENANCE=0` |
-| 최근 전체 테스트 | 60개 통과, 실패 0개 및 Workers dry-run 통과 |
-| 최신 신곡 Pages 배포 확인 | `9de4851`의 [Pages CI·배포](https://github.com/LKH1134/BDON_Record/actions/runs/44542760027) 성공 |
+| 최근 전체 테스트 | 2026-12-07 재실행: 60개 통과, importer 4개·Workers dry-run 통과 |
+| 최신 신곡 Pages 배포 확인 | `0ca1ac2`의 [Pages CI·배포](https://github.com/LKH1134/BDON_Record/actions/runs/46322738740) 성공 |
 
 Workers의 Git 자동 배포 연결 여부는 확인되지 않았습니다. 실제 운영 업데이트는 CLI 배포로 완료했으며, `main` 푸시는 Pages workflow를 실행합니다.
 
