@@ -330,4 +330,17 @@ async function initialize() {
     toast(error.message, true);
   }
 }
+const backToTop = $('back-to-top');
+function updateBackToTop() { backToTop.classList.toggle('is-visible', window.scrollY > 600); }
+window.addEventListener('scroll', updateBackToTop, { passive: true });
+backToTop.addEventListener('click', () => {
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  // 부드러운 스크롤 도중 포커스를 옮기면 Chromium이 스크롤을 멈추므로, 끝난 뒤 맨 위 링크로 포커스를 옮깁니다.
+  let done = false;
+  const focusTop = () => { if (done) return; done = true; document.querySelector('.brand')?.focus({ preventScroll: true }); };
+  window.addEventListener('scrollend', focusTop, { once: true });
+  setTimeout(focusTop, reduceMotion ? 0 : 1000);
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+});
+updateBackToTop();
 initialize();
