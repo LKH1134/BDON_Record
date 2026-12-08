@@ -1,6 +1,18 @@
 # Cloudflare Workers + D1 실행·배포
 
-## 2026-12-07 곡 이름을 Songs에 통합 (최신)
+## 2026-12-08 인게임 UI 톤 테마 (최신)
+
+사용자가 첨부한 인게임 UI 캡처의 톤앤매너를 페이지에 적용했습니다. 게임 그림·캐릭터 이미지는 쓰지 않고 색감과 버튼·패널 모양만 참고했습니다.
+
+- 화면: 인디고 무대 조명 배경, 반투명 블루 패널, 알약형 버튼, 하늘색 저장·확인 버튼, 빨간 `Lv.` 레벨 배지(모바일은 숫자만), 마름모 기록 체크칸(클리어 하늘색·풀콤보 금색·올퍼펙트 분홍·보라·하늘색 그라데이션), 밴드명 앞 `Band` 표시를 적용했습니다.
+- 난이도 탭: 밝은 바탕에 선택 색을 EASY 파랑, NORMAL 초록, HARD 머스터드 금색, EXPERT 주황빨강으로 구분합니다. HARD는 사용자가 준 곡 상세 캡처를 기준으로 맞췄습니다.
+- 범위: `public/styles.css` 끝의 테마 블록과 `public/index.html`의 `theme-color`만 바꿨습니다. 화면 구조·`app.js`·레이팅·API·DB는 그대로이며 제목 `기록 저장소`, 흰 로고 액자와 블루 테두리, 레이팅 위치를 유지합니다.
+- 검증: `test`(`db3ab52`, `9764c2c`)에서 로컬 Node 서버와 임시 DB로 PC·모바일 화면, 테스트 계정의 클리어·풀콤보·올퍼펙트 체크·저장, 레이팅 상세 팝업을 확인했습니다. 콘솔 오류는 없었습니다. 전체 테스트 60개·Pages 빌드·Workers dry-run을 통과했습니다.
+- 병합·배포: `test`를 `a9cae8e`로 `main`에 병합(`--no-ff`)하고 병합본에서 전체 테스트 60개·Workers dry-run을 다시 통과했습니다. Workers 운영 버전은 `bb83eca1-1519-4aa5-a874-77bab3a41767`이며 변경 자산 2개를 올렸습니다. 운영 `styles.css`·`app.js`와 `/`가 로컬 빌드와 일치하고(줄바꿈 정규화) 운영 `/`·`/api/me`·`/api/catalog` 200, 비로그인 `/api/records` 401입니다. Pages의 `styles.css`도 새 테마와 일치합니다. 실제 휴대폰·다른 브라우저 확인, 운영 기록 편집, DB migration은 하지 않았습니다.
+
+이하 날짜별 기록은 당시 이력입니다. 현재 상태는 위 최신 기록을 우선합니다.
+
+## 2026-12-07 곡 이름을 Songs에 통합
 
 Strings 시트를 없애고 원문·번역명을 Songs에 합쳤습니다. Songs는 `index / 원문 / 번역명 / 밴드 / 곡 분류 / Expert / Hard / Normal / Easy` 9열이고 카탈로그 `songs`에 `original`·`translated`가 들어가며 `strings`·`nameId`는 없습니다. 기존 100곡의 이름·밴드·분류·레벨은 같습니다. `test`를 `8d0b17b`로 `main`에 병합하고 Workers 운영 버전 `d10ee1b0-d2ed-4154-991a-45818a38216d`으로 배포했습니다. [Pages CI·배포](https://github.com/LKH1134/BDON_Record/actions/runs/47824629559)도 성공했고 양쪽 공개 카탈로그·`app.js`가 로컬과 일치합니다. DB migration은 필요 없었습니다.
 
@@ -79,7 +91,7 @@ Workers 운영 버전 `790117f7-df2e-4091-b8b3-0fa02b351abf`, D1 migration `0001
 | D1 Database ID | `5e15c295-24e9-443d-b9f6-fedc67fd3e87` |
 | 바인딩 | D1 `DB`, 정적 자산 `ASSETS` |
 | 설정 / API | `wrangler.jsonc` / `worker/index.mjs` |
-| Workers 버전 | `d10ee1b0-d2ed-4154-991a-45818a38216d` |
+| Workers 버전 | `bb83eca1-1519-4aa5-a874-77bab3a41767` |
 | 적용된 migration | `0001_accounts.sql`, `0002_song_ids.sql` |
 | 기록 점검 모드 | `RECORDS_MAINTENANCE=0` (해제) |
 
