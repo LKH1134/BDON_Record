@@ -1,6 +1,15 @@
 # BDON Record 인계
 
-## 2026-12-08 인게임 UI 톤 테마 (최신)
+## 2026-12-08 보석 클리어 마크·레벨 배지 색상 (최신)
+
+같은 날 테마 배포 뒤 사용자가 준 인게임 캡처를 기준으로 기록 표식과 레벨 칸을 더 맞췄습니다.
+
+- 기록 체크칸: 마름모 대신 네 꼭짓점 보석 모양입니다. 미기록은 남색, 클리어는 하늘색, 풀콤보는 분홍(테마 첫 배포의 금색에서 변경), 올퍼펙트는 하늘색·보라·분홍 무지개빛이며 체크하면 빛이 납니다. 통계 카드의 상태 점도 같은 보석 모양입니다. 로그인 전 빈 보석도 흐리지 않게 보입니다.
+- 레벨 칸: `public/app.js`가 `.level-badge`에 `data-difficulty`를 붙이고, 색을 선택한 난이도 탭과 맞춥니다(EASY 파랑, NORMAL 초록, HARD 머스터드 금색, EXPERT 주황빨강). 이전에는 모든 난이도가 빨간색이었습니다.
+- 검증: `test`(`512f0e3`, `c0af5a4`)에서 로컬 임시 DB로 세 상태의 보석과 네 난이도의 배지·탭 색 일치를 확인했습니다. 전체 테스트 60개·Pages 빌드를 통과했습니다. 모바일 크기와 실제 휴대폰은 확인하지 않았습니다.
+- 병합·배포: `18cfbb3`로 `main`에 병합(`--no-ff`)하고 병합본에서 전체 테스트 60개·Workers dry-run을 통과했습니다. Workers 운영 버전은 `1b73d8ce-2f7f-4732-a65c-cf8f27cf5db4`이며 운영 `styles.css`·`app.js`·`/`가 빌드와 일치합니다(배포 직후 엣지 캐시로 잠시 이전 파일이 보였다가 갱신). 운영 `/`·`/api/me`·`/api/catalog` 200, 비로그인 `/api/records` 401입니다. DB migration·운영 기록 편집은 하지 않았습니다.
+
+## 2026-12-08 인게임 UI 톤 테마
 
 사용자가 첨부한 인게임 UI 캡처의 톤앤매너를 페이지에 적용했습니다. 게임 그림·캐릭터 이미지는 쓰지 않고 색감과 버튼·패널 모양만 참고했습니다.
 
@@ -120,11 +129,11 @@ Songs를 ID 오름차순으로 정렬하고 Info의 무겐다이 뮤타입 오�
 | 주 운영 페이지 | <https://bdon-record.kh12.workers.dev> — 화면·API, D1 계정·기록 저장 |
 | GitHub Pages | <https://lkh1134.github.io/BDON_Record/> — 읽기 전용 악곡 미리보기 |
 | 저장소 | <https://github.com/LKH1134/BDON_Record>, 공개 기준 `main` |
-| Workers 버전 | `bb83eca1-1519-4aa5-a874-77bab3a41767` |
+| Workers 버전 | `1b73d8ce-2f7f-4732-a65c-cf8f27cf5db4` |
 | 카탈로그 | 100곡·400차트, 오리지널 69곡·커버 31곡, 곡명은 Songs 원문·번역명 열 |
 | D1 migration | `0001_accounts.sql`, `0002_song_ids.sql` 적용 완료 |
 | 기록 점검 모드 | 해제, `RECORDS_MAINTENANCE=0` |
-| 최근 전체 테스트 | 2026-12-08 `a9cae8e` 기준: 60개 통과, Workers dry-run 통과 |
+| 최근 전체 테스트 | 2026-12-08 `18cfbb3` 기준: 60개 통과, Workers dry-run 통과 |
 | 최신 신곡 Pages 배포 확인 | `4da45b1`의 [Pages 배포](https://github.com/LKH1134/BDON_Record/actions/runs/47822164381) 후 공개 카탈로그 100곡 일치 |
 
 Workers의 Git 자동 배포 연결 여부는 확인되지 않았습니다. 실제 운영 업데이트는 CLI 배포로 완료했으며, `main` 푸시는 Pages workflow를 실행합니다.
