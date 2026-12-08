@@ -174,3 +174,9 @@ dialog::backdrop{background:#0a1040b3}
 .record-check input{background:linear-gradient(180deg,#26307a,#161d55)}
 .record-check input:disabled{opacity:.85}
 .record-check input[data-status=ap]:checked{background:radial-gradient(circle at 50% 50%,#fff 0 8%,#ffffff00 30%),linear-gradient(135deg,#5fe6ff 0%,#8da6ff 35%,#b98bff 60%,#ff8fd8 100%)}
+/* 레벨 배지를 선택한 난이도 색과 일치 (2026-12-08) */
+.level-badge[data-difficulty=easy]{background:linear-gradient(180deg,#5cb6f2,#3486d2)}
+.level-badge[data-difficulty=normal]{background:linear-gradient(180deg,#5fca7c,#33a254)}
+.level-badge[data-difficulty=hard]{background:linear-gradient(180deg,#e3c04a,#b88f1e)}
+.level-badge[data-difficulty=expert]{background:linear-gradient(180deg,#f07c68,#d4513f)}
+.level-badge{text-shadow:0 1px 0 #0003}
