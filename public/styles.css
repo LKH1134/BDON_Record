@@ -180,3 +180,8 @@ dialog::backdrop{background:#0a1040b3}
 .level-badge[data-difficulty=hard]{background:linear-gradient(180deg,#e3c04a,#b88f1e)}
 .level-badge[data-difficulty=expert]{background:linear-gradient(180deg,#f07c68,#d4513f)}
 .level-badge{text-shadow:0 1px 0 #0003}
+/* 모바일 점검 보정 (2026-12-08) */
+@media(max-width:760px){.edit-bar .save-state{max-width:none;flex:1;min-width:0}.rating-details-button{min-height:34px;padding:4px 10px}.guest-banner .text-button{min-height:36px}}
+@media(max-width:420px){.stats .stat-label>span{display:none}}
+@media(max-width:400px){.rating-col{width:38px}.level-col{width:36px}.check-col{width:36px}.record-check{width:34px}.record-check input{width:20px;height:20px}.level-badge{min-width:28px;font-size:11px}.song-cell{padding-right:4px}.track-art.band-logo-frame{width:72px;height:36px}.chart-rating{font-size:9px}}
+@media(max-width:400px){th.check-col,th.rating-col,th.level-col{padding:0;letter-spacing:-.6px;font-size:8px;white-space:nowrap}}
