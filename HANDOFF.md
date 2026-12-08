@@ -1,6 +1,16 @@
 # BDON Record 인계
 
-## 2026-12-08 보석 클리어 마크·레벨 배지 색상 (최신)
+## 2026-12-08 모바일 화면 보정·맨 위로 이동 버튼 (최신)
+
+보석·레벨 배지 배포 뒤 모바일 기능·화면을 점검하고, 긴 세로 스크롤을 줄이기 위해 맨 위로 이동 버튼을 추가했습니다.
+
+- 모바일 보정(`7a80974`): 760px 이하 편집 바의 저장 상태 문구 폭, 레이팅 상세 버튼(높이 34px)·배너 로그인 버튼(36px) 터치 영역, 420px 이하 통계 카드 영문 보조 라벨 숨김, 400px 이하 레이팅·레벨·체크 열과 로고 축소(곡명 열 54px → 92px), 표 머리글 줄바꿈 방지. 레이팅 안내 문구 띄어쓰기와 `theme-color`(`#16226a`)도 고쳤습니다.
+- 맨 위로 이동 버튼(`3001762`): `public/index.html`의 `#back-to-top`, `public/app.js`의 스크롤 처리, `public/styles.css`의 `.back-to-top`입니다. 600px 넘게 내리면 우하단에 나타나고, 누르면 부드럽게 맨 위로 이동한 뒤 숨습니다. PC는 56px(우하단 24px), 760px 이하는 48px(오른쪽 14px·아래 16px)이며 safe-area를 피하고 토스트는 버튼 위로 올립니다. Chromium은 부드러운 스크롤 도중 포커스가 바뀌면 스크롤을 멈추므로 `scrollend`(대체 1초 타이머) 뒤에 상단 로고로 포커스를 옮깁니다. 애니메이션 줄이기 설정에서는 즉시 이동합니다.
+- 검증: `test`에서 로컬 임시 DB로 375×812·320px·가로 모드의 탭·검색·필터·정렬·로그인·회원가입·편집·저장·레이팅 상세를 확인했고, 버튼은 1440×900과 375×812에서 표시·이동·숨김·포커스를 확인했습니다. 전체 테스트 60개를 통과했습니다. 실제 휴대폰·iOS Safari는 확인하지 않았습니다.
+- 병합·배포: `ce7272e`로 `main`에 병합(`--no-ff`)하고 병합본에서 전체 테스트 60개·Workers dry-run을 통과했습니다. Workers 운영 버전은 `cb6909a7-ae43-44bb-9e6b-7d4613c7f058`이며 운영 `/`·`app.js`·`styles.css`에 버튼 코드가 들어 있습니다. 운영 `/`·`/api/me`·`/api/catalog` 200, 비로그인 `/api/records` 401입니다. GitHub Pages의 `/`·`app.js`에도 반영된 것을 확인했습니다. DB migration·운영 기록 편집은 하지 않았습니다.
+- 정리: 로컬 미리보기용 `.claude/launch.json`과 임시 DB `.local/ui-preview.sqlite*`는 삭제했고 실제 Node 사용자 DB `.local/bdon.sqlite`는 그대로입니다.
+
+## 2026-12-08 보석 클리어 마크·레벨 배지 색상
 
 같은 날 테마 배포 뒤 사용자가 준 인게임 캡처를 기준으로 기록 표식과 레벨 칸을 더 맞췄습니다.
 
@@ -131,12 +141,12 @@ Songs를 ID 오름차순으로 정렬하고 Info의 무겐다이 뮤타입 오�
 | 주 운영 페이지 | <https://bdon-record.kh12.workers.dev> — 화면·API, D1 계정·기록 저장 |
 | GitHub Pages | <https://lkh1134.github.io/BDON_Record/> — 읽기 전용 악곡 미리보기 |
 | 저장소 | <https://github.com/LKH1134/BDON_Record>, 공개 기준 `main` |
-| Workers 버전 | `1b73d8ce-2f7f-4732-a65c-cf8f27cf5db4` |
+| Workers 버전 | `cb6909a7-ae43-44bb-9e6b-7d4613c7f058` |
 | 카탈로그 | 100곡·400차트, 오리지널 69곡·커버 31곡, 곡명은 Songs 원문·번역명 열 |
 | D1 migration | `0001_accounts.sql`, `0002_song_ids.sql` 적용 완료 |
 | 기록 점검 모드 | 해제, `RECORDS_MAINTENANCE=0` |
-| 최근 전체 테스트 | 2026-12-08 `18cfbb3` 기준: 60개 통과, Workers dry-run 통과 |
-| 최신 화면 Pages 배포 확인 | `18cfbb3`의 [Pages 배포](https://github.com/LKH1134/BDON_Record/actions/runs/48017221115) 성공, 공개 `styles.css` 일치 |
+| 최근 전체 테스트 | 2026-12-08 `ce7272e` 기준: 60개 통과, Workers dry-run 통과 |
+| 최신 화면 Pages 배포 확인 | `ce7272e` 푸시 후 공개 `/`·`app.js`에 맨 위로 이동 버튼 반영 확인 |
 | 최신 신곡 Pages 배포 확인 | `4da45b1`의 [Pages 배포](https://github.com/LKH1134/BDON_Record/actions/runs/47822164381) 후 공개 카탈로그 100곡 일치 |
 
 Workers의 Git 자동 배포 연결 여부는 확인되지 않았습니다. 실제 운영 업데이트는 CLI 배포로 완료했으며, `main` 푸시는 Pages workflow를 실행합니다.
