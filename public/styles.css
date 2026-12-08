@@ -150,3 +150,33 @@ dialog::backdrop{background:#0a1040b3}
 .toast{background:linear-gradient(180deg,#3b4da0,#283a86);border:1.5px solid #c3cfff8c;border-radius:999px;color:#fff;font-weight:700}
 @media(max-width:760px){.brand{padding-right:14px}.local-badge{display:none}.stats .stat-label{margin:0 -8px;padding:3px 8px}.level-badge{min-width:30px;height:24px;font-size:12px;padding:0 4px}.level-badge:before{display:none}.record-check input{width:18px;height:18px}.song-name{font-size:12px}.band-name:before{font-size:7px;padding:0 4px;margin-right:4px}.guest-banner{border-radius:14px}.difficulty-tab{font-size:10px}}
 .stats .stat-label{white-space:nowrap}
+
+/* Gem record marks (2026-12-08): 인게임 클리어 마크처럼 네 꼭짓점 보석. 미기록 남색, 클리어 하늘색, 풀콤보 분홍, 올퍼펙트 무지개빛 */
+:root{--clear:#8fd2ff;--fc:#f2a8ee;--ap:#b9a4ff;--gem-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z'/%3E%3C/svg%3E")}
+.record-check input{width:24px;height:24px;transform:none;border:0;border-radius:0;box-shadow:none;background:linear-gradient(180deg,#34408a,#1d2663);-webkit-mask:var(--gem-mask) center/contain no-repeat;mask:var(--gem-mask) center/contain no-repeat;transition:transform .15s,background .15s}
+.record-check{filter:drop-shadow(0 0 1px #a9b8f5b3)}
+.record-check:hover input{transform:scale(1.12)}
+.record-check input:hover{border:0}
+.record-check input:checked,.record-check input[data-status=fc]:checked,.record-check input[data-status=ap]:checked{border:0;box-shadow:none}
+.record-check input:checked:after{content:none}
+.record-check input:checked{background:radial-gradient(circle at 50% 50%,#fff 0 14%,#d9f1ff 30%,#8fd2ff 62%,#5aa9ea 100%)}
+.record-check input[data-status=fc]:checked{background:radial-gradient(circle at 50% 50%,#fff 0 14%,#fde3fb 30%,#f2a8ee 62%,#d17fd6 100%)}
+.record-check input[data-status=ap]:checked{background:radial-gradient(circle at 50% 50%,#fff 0 12%,#ffffff00 40%),linear-gradient(135deg,#86f0ff 0%,#9fb4ff 35%,#c49bff 60%,#ff9fe0 100%)}
+.record-check:has(input:checked){filter:drop-shadow(0 0 5px #8fd2ffcc)}
+.record-check:has(input[data-status=fc]:checked){filter:drop-shadow(0 0 5px #f2a8eecc)}
+.record-check:has(input[data-status=ap]:checked){filter:drop-shadow(0 0 4px #9fdcffcc) drop-shadow(0 0 6px #ff9fe099)}
+.record-check:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
+.record-check input:focus-visible{outline:0}
+@media(max-width:760px){.record-check input{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){.record-check:hover input{transform:none}}
+.status-dot{width:11px;height:11px;border-radius:0;-webkit-mask:var(--gem-mask) center/contain no-repeat;mask:var(--gem-mask) center/contain no-repeat}
+.ap-dot{background:linear-gradient(135deg,#86f0ff,#c49bff 55%,#ff9fe0)}
+.record-check input{background:linear-gradient(180deg,#26307a,#161d55)}
+.record-check input:disabled{opacity:.85}
+.record-check input[data-status=ap]:checked{background:radial-gradient(circle at 50% 50%,#fff 0 8%,#ffffff00 30%),linear-gradient(135deg,#5fe6ff 0%,#8da6ff 35%,#b98bff 60%,#ff8fd8 100%)}
+/* 레벨 배지를 선택한 난이도 색과 일치 (2026-12-08) */
+.level-badge[data-difficulty=easy]{background:linear-gradient(180deg,#5cb6f2,#3486d2)}
+.level-badge[data-difficulty=normal]{background:linear-gradient(180deg,#5fca7c,#33a254)}
+.level-badge[data-difficulty=hard]{background:linear-gradient(180deg,#e3c04a,#b88f1e)}
+.level-badge[data-difficulty=expert]{background:linear-gradient(180deg,#f07c68,#d4513f)}
+.level-badge{text-shadow:0 1px 0 #0003}

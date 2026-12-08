@@ -167,7 +167,7 @@ function renderSongs() {
       <td class="number-cell">${String(songNumber).padStart(2,'0')}</td>
       <td class="song-cell"><div class="song-main"><div class="track-art ${style}${logo ? ' band-logo-frame' : ''}" aria-hidden="true">${logo ? `<img src="./band-logos/${logo}" alt="" width="96" height="38" loading="lazy" decoding="async">` : monogram}</div><div class="song-text"><div class="song-name">${escapeHtml(title)}</div>${name.translated && name.translated !== name.original ? `<div class="song-original">${escapeHtml(name.original)}</div>` : ''}<div class="band-name">${escapeHtml(song.band)}</div></div></div></td>
       <td class="rating-cell"><span class="chart-rating${status ? ' earned' : ''}">${chartRating}</span></td>
-      <td class="level-cell"><span class="level-badge" aria-label="${difficultyNames[state.difficulty]} 레벨 ${song.levels[state.difficulty]}">${song.levels[state.difficulty]}</span></td>
+      <td class="level-cell"><span class="level-badge" data-difficulty="${state.difficulty}" aria-label="${difficultyNames[state.difficulty]} 레벨 ${song.levels[state.difficulty]}">${song.levels[state.difficulty]}</span></td>
       ${['clear','fc','ap'].map(value => `<td class="check-cell"><label class="record-check"><input type="checkbox" data-song="${song.id}" data-status="${value}" aria-label="${escapeHtml(title)} ${difficultyNames[state.difficulty]} ${statusNames[value]}" ${status === value ? 'checked' : ''} ${staticPreview || !state.ready || !state.baseline || state.saving ? 'disabled' : ''}></label></td>`).join('')}
     </tr>`;
   }).join('') : '<tr><td colspan="7" class="empty-state">조건에 맞는 곡이 없습니다.<br>검색어나 필터를 바꿔보세요.</td></tr>';
