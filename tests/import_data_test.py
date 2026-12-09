@@ -16,7 +16,7 @@ class ImportDataTests(unittest.TestCase):
     def test_workbook_category_and_shifted_levels(self):
         data = build_catalog(self.workbook)
         self.assertEqual(list(data), ['source', 'generatedAt', 'songs'])
-        self.assertEqual(len(data['songs']), 100)
+        self.assertEqual(len(data['songs']), 101)
         songs = {s['id']: s for s in data['songs']}
         self.assertEqual(data['songs'][0], {
             'id': 101001, 'original': '迷星叫', 'translated': '헤매는 노래', 'band': 'MyGO!!!!!',

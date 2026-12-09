@@ -44,9 +44,9 @@ test('local accounts and play records', async t => {
   const password = 'test-password-42';
   let aliceId;
 
-  await t.test('catalog includes titles for all 100 songs', async () => {
+  await t.test('catalog includes titles for all 101 songs', async () => {
     const catalog = await guest.request('/api/catalog');
-    assert.equal(catalog.songs.length, 100);
+    assert.equal(catalog.songs.length, 101);
     for (const song of catalog.songs) {
       assert.ok(song.original);
       assert.deepEqual(Object.keys(song.levels), ['expert','hard','normal','easy']);

@@ -1,6 +1,6 @@
 {
   "source": "Data.xlsx",
-  "generatedAt": "2026-12-07T12:50:20.533345+00:00",
+  "generatedAt": "2026-12-09T17:07:14.456448+00:00",
   "songs": [
     {
       "id": 101001,
@@ -260,6 +260,19 @@
         "hard": 20,
         "normal": 13,
         "easy": 8
+      }
+    },
+    {
+      "id": 101021,
+      "original": "叶有灯",
+      "translated": "캔들",
+      "band": "MyGO!!!!!",
+      "category": "오리지널",
+      "levels": {
+        "expert": 19,
+        "hard": 15,
+        "normal": 11,
+        "easy": 6
       }
     },
     {
