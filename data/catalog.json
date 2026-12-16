@@ -1,6 +1,6 @@
 {
   "source": "Data.xlsx",
-  "generatedAt": "2026-12-09T17:07:14.456448+00:00",
+  "generatedAt": "2026-12-16T10:22:28.138600+00:00",
   "songs": [
     {
       "id": 101001,
@@ -611,6 +611,19 @@
         "hard": 18,
         "normal": 11,
         "easy": 6
+      }
+    },
+    {
+      "id": 201020,
+      "original": "DIVINE",
+      "translated": "DIVINE",
+      "band": "Ave Mujica",
+      "category": "오리지널",
+      "levels": {
+        "expert": 29,
+        "hard": 21,
+        "normal": 15,
+        "easy": 10
       }
     },
     {
