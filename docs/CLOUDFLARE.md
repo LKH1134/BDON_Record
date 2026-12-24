@@ -1,6 +1,15 @@
 # Cloudflare Workers + D1 실행·배포
 
-## 2026-12-08 모바일 화면 보정·맨 위로 이동 버튼 (최신)
+## 2026-12-24 신곡 2곡 배포 (최신)
+
+무겐다이 뮤타입 커버 「ずうっといっしょ！ / 쭈욱 함께!」(`302006`, `24 / 18 / 13 / 8`)와 일가 Dumb Rock! 오리지널 「ライド・オン・プライド！ / 라이드 온 프라이드」(`501006`, `26 / 19 / 13 / 8`)를 추가해 현재 104곡·416차트(오리지널 72곡·커버 32곡)입니다.
+
+- 데이터 커밋 `c8fa6cb`를 `main`에 푸시한 뒤 CLI(`npm run deploy:worker`)로 운영 배포했습니다. 운영 버전은 `11feeb46-43ab-477e-9cab-699bcf5d0a4f`이며 변경 자산 `/catalog.json` 1개를 업로드했습니다.
+- 배포 전 전체 테스트 60개·importer 테스트 4개·Workers dry-run을 통과했습니다. 배포 후 운영 `/`·`/api/me` 200, 비로그인 `/api/records` 401과 운영 `/api/catalog` 6회 연속 확인(104곡, 생성 시각 제외 로컬 일치)을 확인했습니다.
+- `c8fa6cb`의 [Pages 배포](https://github.com/LKH1134/BDON_Record/actions/runs/51608127069)도 성공했고 공개 `catalog.json`이 로컬과 일치합니다.
+- D1 migration `0001`·`0002`와 `RECORDS_MAINTENANCE=0`을 유지합니다. DB migration·운영 기록 편집·화면 수동 확인은 하지 않았으며, 이번 인계 문서 마무리에서는 Workers 재배포나 DB migration을 실행하지 않습니다.
+
+## 2026-12-08 모바일 화면 보정·맨 위로 이동 버튼
 
 보석·레벨 배지 배포 뒤 모바일 기능·화면을 점검하고, 긴 세로 스크롤을 줄이기 위해 맨 위로 이동 버튼을 추가했습니다.
 
@@ -110,7 +119,7 @@ Workers 운영 버전 `790117f7-df2e-4091-b8b3-0fa02b351abf`, D1 migration `0001
 | D1 Database ID | `5e15c295-24e9-443d-b9f6-fedc67fd3e87` |
 | 바인딩 | D1 `DB`, 정적 자산 `ASSETS` |
 | 설정 / API | `wrangler.jsonc` / `worker/index.mjs` |
-| Workers 버전 | `cb6909a7-ae43-44bb-9e6b-7d4613c7f058` |
+| Workers 버전 | `11feeb46-43ab-477e-9cab-699bcf5d0a4f` |
 | 적용된 migration | `0001_accounts.sql`, `0002_song_ids.sql` |
 | 기록 점검 모드 | `RECORDS_MAINTENANCE=0` (해제) |
 

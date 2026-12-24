@@ -7,7 +7,7 @@
 - 작업 방식: 직전 신곡 추가와 같이 `test`를 거치지 않고 `main`에서 작업했습니다. 시작 시 로컬 `main`·`test`·`origin/main`·`origin/test`는 모두 `1c0e0cf`로 일치했습니다.
 - 검증: 전체 테스트 60개, importer 테스트 4개, Workers dry-run을 통과했습니다. 테스트의 곡 수 기대값(104곡, `302` 그룹 6곡, `501` 그룹 6곡, 오리지널 72곡, 커버 32곡)과 신곡 검증 항목을 갱신했습니다.
 - 배포: 데이터 커밋 `c8fa6cb`를 `main`에 푸시하고 Workers를 배포했습니다(운영 버전 `11feeb46-43ab-477e-9cab-699bcf5d0a4f`, 카탈로그 자산 1개 업로드). 운영 `/`·`/api/me` 200, 비로그인 `/api/records` 401이며 운영 `/api/catalog`는 6회 확인 모두 104곡으로 생성 시각을 빼면 로컬과 일치합니다. `c8fa6cb`의 [Pages 배포](https://github.com/LKH1134/BDON_Record/actions/runs/51608127069)도 성공했고 Pages `catalog.json`이 로컬과 일치합니다(104곡, `302006`·`501006` 포함). DB migration·운영 기록 편집·화면 수동 확인은 하지 않았습니다.
-- 다음 정식 ID는 무겐다이 뮤타입 커버 `302007`, 일가 Dumb Rock! 오리지널 `501007`입니다. 문서 커밋 후 `test`를 `main`으로 fast-forward 동기화하며 최종 체크아웃은 `main`입니다.
+- 다음 정식 ID는 무겐다이 뮤타입 커버 `302007`, 일가 Dumb Rock! 오리지널 `501007`입니다. `README.md`, `HANDOFF.md`, `docs/NEXT_STEPS.md`, `docs/SONG_IDS.md`, `docs/CLOUDFLARE.md`, `docs/DEPLOYMENT.md`, `docs/DEVELOPMENT.md`를 모두 당일 기준으로 갱신했고 문서 마무리 단계에서는 Workers 재배포·DB migration을 실행하지 않습니다. 문서 커밋 후 `test`를 `main`으로 fast-forward 동기화하며 최종 체크아웃은 `main`입니다.
 
 ## 2026-12-16 DIVINE 신곡
 
