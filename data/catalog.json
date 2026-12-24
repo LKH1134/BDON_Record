@@ -1,6 +1,6 @@
 {
   "source": "Data.xlsx",
-  "generatedAt": "2026-12-16T10:22:28.138600+00:00",
+  "generatedAt": "2026-12-24T14:46:32.255754+00:00",
   "songs": [
     {
       "id": 101001,
@@ -1017,6 +1017,19 @@
       }
     },
     {
+      "id": 302006,
+      "original": "ずうっといっしょ！",
+      "translated": "쭈욱 함께!",
+      "band": "무겐다이 뮤타입",
+      "category": "커버",
+      "levels": {
+        "expert": 24,
+        "hard": 18,
+        "normal": 13,
+        "easy": 8
+      }
+    },
+    {
       "id": 401001,
       "original": "起死開戦",
       "translated": "기사개전",
@@ -1235,6 +1248,19 @@
         "hard": 17,
         "normal": 12,
         "easy": 7
+      }
+    },
+    {
+      "id": 501006,
+      "original": "ライド・オン・プライド！",
+      "translated": "라이드 온 프라이드",
+      "band": "일가 Dumb Rock!",
+      "category": "오리지널",
+      "levels": {
+        "expert": 26,
+        "hard": 19,
+        "normal": 13,
+        "easy": 8
       }
     },
     {

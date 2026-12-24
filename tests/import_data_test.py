@@ -16,7 +16,7 @@ class ImportDataTests(unittest.TestCase):
     def test_workbook_category_and_shifted_levels(self):
         data = build_catalog(self.workbook)
         self.assertEqual(list(data), ['source', 'generatedAt', 'songs'])
-        self.assertEqual(len(data['songs']), 102)
+        self.assertEqual(len(data['songs']), 104)
         songs = {s['id']: s for s in data['songs']}
         self.assertEqual(data['songs'][0], {
             'id': 101001, 'original': '迷星叫', 'translated': '헤매는 노래', 'band': 'MyGO!!!!!',
@@ -28,7 +28,9 @@ class ImportDataTests(unittest.TestCase):
                 (201019, 'Ave Mujica', '오리지널', (25, 18, 11, 6), 'ふたつの月 ~Deep Into The Forest~', '두개의 달 ~Deep Into The Forest~'),
                 (101019, 'MyGO!!!!!', '오리지널', (24, 17, 13, 7), '世点彩', '세피아'),
                 (301018, '무겐다이 뮤타입', '오리지널', (25, 16, 12, 7), 'KEEP ON', 'KEEP ON'),
-                (402006, 'millsage', '커버', (26, 18, 13, 8), 'ドラマツルギー', '드라마트루기')]:
+                (402006, 'millsage', '커버', (26, 18, 13, 8), 'ドラマツルギー', '드라마트루기'),
+                (302006, '무겐다이 뮤타입', '커버', (24, 18, 13, 8), 'ずうっといっしょ！', '쭈욱 함께!'),
+                (501006, '일가 Dumb Rock!', '오리지널', (26, 19, 13, 8), 'ライド・オン・プライド！', '라이드 온 프라이드')]:
             with self.subTest(song_id=song_id):
                 song = songs[song_id]
                 self.assertEqual((song['band'], song['category'], tuple(song['levels'].values()), song['original']),

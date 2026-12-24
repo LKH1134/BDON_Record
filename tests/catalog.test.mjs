@@ -6,17 +6,17 @@ import { readFile } from 'node:fs/promises';
 const catalog = JSON.parse(await readFile(new URL('../data/catalog.json',import.meta.url),'utf8'));
 
 test('six-digit IDs group all songs by band and original/cover with titles stored on each song', () => {
-  const groups = new Map([[101,21],[102,7],[201,20],[202,7],[301,18],[302,5],[401,6],[402,6],[501,5],[502,6],[601,1]]);
+  const groups = new Map([[101,21],[102,7],[201,20],[202,7],[301,18],[302,6],[401,6],[402,6],[501,6],[502,6],[601,1]]);
   const bands = {10:'MyGO!!!!!',20:'Ave Mujica',30:'무겐다이 뮤타입',40:'millsage',50:'일가 Dumb Rock!',60:'CRYCHIC'};
-  assert.equal(new Set(catalog.songs.map(s=>s.id)).size,102);
+  assert.equal(new Set(catalog.songs.map(s=>s.id)).size,104);
   assert.deepEqual(Object.keys(catalog),['source','generatedAt','songs']);
   for (const song of catalog.songs) {
     assert.deepEqual(Object.keys(song),['id','original','translated','band','category','levels']);
     assert.ok(song.original.trim());
     assert.ok(song.translated===null || song.translated.trim());
   }
-  assert.equal(catalog.songs.filter(s=>s.category==='오리지널').length,71);
-  assert.equal(catalog.songs.filter(s=>s.category==='커버').length,31);
+  assert.equal(catalog.songs.filter(s=>s.category==='오리지널').length,72);
+  assert.equal(catalog.songs.filter(s=>s.category==='커버').length,32);
   for (const [prefix,count] of groups) {
     const songs = catalog.songs.filter(s=>Math.floor(s.id/1000)===prefix);
     assert.deepEqual(songs.map(s=>s.id),Array.from({length:count},(_,i)=>prefix*1000+i+1));
@@ -27,7 +27,8 @@ test('six-digit IDs group all songs by band and original/cover with titles store
   }
   const names = new Map(catalog.songs.map(s=>[s.id,s.original]));
   for (const [id,original] of [[101001,'迷星叫'],[201001,'Ave Mujica'],[202006,'Abracadabra'],[102007,'ノンブレス・オブリージュ'],
-      [202007,'怪物'],[502006,'ハレ晴レユカイ'],[301018,'KEEP ON'],[101020,'回層浮'],[401006,'反照は背理'],[402006,'ドラマツルギー'],[101007,'春日影'],[601001,'春日影']])
+      [202007,'怪物'],[502006,'ハレ晴レユカイ'],[301018,'KEEP ON'],[101020,'回層浮'],[401006,'反照は背理'],[402006,'ドラマツルギー'],
+      [302006,'ずうっといっしょ！'],[501006,'ライド・オン・プライド！'],[101007,'春日影'],[601001,'春日影']])
     assert.equal(names.get(id),original);
 });
 
