@@ -20,7 +20,8 @@ class ImportDataTests(unittest.TestCase):
         songs = {s['id']: s for s in data['songs']}
         self.assertEqual(data['songs'][0], {
             'id': 101001, 'original': '迷星叫', 'translated': '헤매는 노래', 'band': 'MyGO!!!!!',
-            'category': '오리지널', 'levels': {'expert': 25, 'hard': 20, 'normal': 13, 'easy': 9}})
+            'category': '오리지널', 'levels': {'expert': 25, 'hard': 20, 'normal': 13, 'easy': 9},
+            'youtubeUrl': 'https://www.youtube.com/results?search_query=迷星叫 アワーノーツ'})
         for song_id, band, category, levels, original, translated in [
                 (101022, 'MyGO!!!!!', '오리지널', (26, 22, 15, 8), '黒のバースデイ(MyGO!!!!! ver.)', '검은 버스데이(MyGO!!!!! ver.)'),
                 (201021, 'Ave Mujica', '오리지널', (23, 19, 13, 9), '潜在表明(Ave Mujica ver.)', '잠재표명(Ave Mujica ver.)'),
@@ -43,6 +44,7 @@ class ImportDataTests(unittest.TestCase):
 
     def test_rejects_malformed_ids_titles_and_classification(self):
         for changes in [
+            {'J': 'javascript:alert(1)'}, {'J': 'https://youtube.com.example.com/watch'},
             {'A': 1001}, {'A': 101000}, {'A': 1010001}, {'A': 103001},
             {'A': 103001, 'E': None}, {'A': 201999}, {'E': '커버'}, {'E': None},
             {'D': ''}, {'D': 'Ave Mujica'}, {'A': 601002},

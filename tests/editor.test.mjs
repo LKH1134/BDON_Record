@@ -57,6 +57,22 @@ async function editor(t, { guest = false, preview = false, initialRecords = [{ s
   };
 }
 
+test('YouTube links follow the song across difficulty changes and leave record controls separate', async t => {
+  const ui = await editor(t, { guest: true });
+  ui.difficulty('hard');
+  const list = ui.$('song-list');
+  const link = list.querySelector('tr[data-song="101001"] a.youtube-link');
+  assert.equal(link.closest('td').previousElementSibling, ui.check(101001, 'ap').closest('td'));
+  assert.equal(new URL(link.href).searchParams.get('search_query'), '迷星叫 アワーノーツ');
+  assert.equal(link.target, '_blank');
+  assert.equal(list.querySelectorAll('.youtube-link').length, catalog.songs.length);
+  for (const song of catalog.songs) {
+    const anchor = list.querySelector(`tr[data-song="${song.id}"] a.youtube-link`);
+    assert.equal(anchor.getAttribute('href'), song.youtubeUrl);
+    assert.equal(new URL(anchor.href).searchParams.get('search_query'), song.original + ' アワーノーツ');
+  }
+});
+
 test('editing across difficulties stays local and Save sends exactly one request with final changes', async t => {
   const ui = await editor(t);
   assert.ok(ui.check(101001, 'clear').disabled);

@@ -195,3 +195,10 @@ dialog::backdrop{background:#0a1040b3}
 .back-to-top:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:760px){.back-to-top{right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px}.back-to-top svg{width:20px;height:20px}.toast{bottom:calc(76px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.back-to-top{transition:none}}
+.youtube-col{width:76px}
+.youtube-cell{text-align:center;padding:0}
+.youtube-link{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:44px;height:44px;border-radius:10px;outline-offset:-2px}
+.youtube-link svg{filter:drop-shadow(0 2px 3px #09134866)}
+.youtube-link:hover,.youtube-link:focus-visible{background:#ffffff20}
+@media(max-width:760px){.youtube-col{width:40px;padding:0;font-size:9px;letter-spacing:0}.youtube-link{width:100%}.youtube-link svg{width:23px}}
+@media(max-width:400px){.youtube-col{width:34px;font-size:8px}.youtube-link svg{width:21px}}

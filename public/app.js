@@ -148,6 +148,16 @@ function visibleSongs() {
   }
   return songs;
 }
+function youtubeLink(song, title) {
+  if (!song.youtubeUrl) return '';
+  const label = escapeHtml(title + ' YouTube에서 열기 (새 탭)');
+  return `<a class="youtube-link" href="${escapeHtml(song.youtubeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">
+    <svg aria-hidden="true" width="28" height="20" viewBox="0 0 28 20">
+      <path fill="#ff0033" d="M14 0C11 0 5 .1 3 .7A3.7 3.7 0 0 0 .7 3C.1 5 0 8 0 10s.1 5 .7 7A3.7 3.7 0 0 0 3 19.3c2 .6 8 .7 11 .7s9-.1 11-.7a3.7 3.7 0 0 0 2.3-2.3c.6-2 .7-5 .7-7s-.1-5-.7-7A3.7 3.7 0 0 0 25 .7C23 .1 17 0 14 0Z"/>
+      <path fill="white" d="M11 5.7v8.6l7.5-4.3Z"/>
+    </svg></a>`;
+}
+
 function renderSongs() {
   if (!state.catalog) return;
   const focused = document.activeElement;
@@ -169,8 +179,9 @@ function renderSongs() {
       <td class="rating-cell"><span class="chart-rating${status ? ' earned' : ''}">${chartRating}</span></td>
       <td class="level-cell"><span class="level-badge" data-difficulty="${state.difficulty}" aria-label="${difficultyNames[state.difficulty]} 레벨 ${song.levels[state.difficulty]}">${song.levels[state.difficulty]}</span></td>
       ${['clear','fc','ap'].map(value => `<td class="check-cell"><label class="record-check"><input type="checkbox" data-song="${song.id}" data-status="${value}" aria-label="${escapeHtml(title)} ${difficultyNames[state.difficulty]} ${statusNames[value]}" ${status === value ? 'checked' : ''} ${staticPreview || !state.ready || !state.baseline || state.saving ? 'disabled' : ''}></label></td>`).join('')}
+      <td class="youtube-cell">${youtubeLink(song, title)}</td>
     </tr>`;
-  }).join('') : '<tr><td colspan="7" class="empty-state">조건에 맞는 곡이 없습니다.<br>검색어나 필터를 바꿔보세요.</td></tr>';
+  }).join('') : '<tr><td colspan="8" class="empty-state">조건에 맞는 곡이 없습니다.<br>검색어나 필터를 바꿔보세요.</td></tr>';
   if (focusTarget) document.querySelector(`#song-list input[data-song="${focusTarget.song}"][data-status="${focusTarget.status}"]`)?.focus({ preventScroll: true });
 }
 function editRecord(input) {
@@ -326,7 +337,7 @@ async function initialize() {
     renderAccount(); renderStats(); renderSongs();
   } catch (error) {
     saveLabel('데이터를 불러오지 못했습니다', true);
-    $('song-list').innerHTML = `<tr><td class="empty-state" colspan="7">${escapeHtml(error.message)}<br>새로고침해서 다시 시도해 주세요.</td></tr>`;
+    $('song-list').innerHTML = `<tr><td class="empty-state" colspan="8">${escapeHtml(error.message)}<br>새로고침해서 다시 시도해 주세요.</td></tr>`;
     toast(error.message, true);
   }
 }

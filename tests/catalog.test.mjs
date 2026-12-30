@@ -11,7 +11,9 @@ test('six-digit IDs group all songs by band and original/cover with titles store
   assert.equal(new Set(catalog.songs.map(s=>s.id)).size,108);
   assert.deepEqual(Object.keys(catalog),['source','generatedAt','songs']);
   for (const song of catalog.songs) {
-    assert.deepEqual(Object.keys(song),['id','original','translated','band','category','levels']);
+    const { youtubeUrl, ...fields } = song;
+    assert.deepEqual(Object.keys(fields),['id','original','translated','band','category','levels']);
+    assert.equal(youtubeUrl, 'https://www.youtube.com/results?search_query=' + song.original + ' アワーノーツ');
     assert.ok(song.original.trim());
     assert.ok(song.translated===null || song.translated.trim());
   }

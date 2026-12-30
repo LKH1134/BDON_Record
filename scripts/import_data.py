@@ -44,12 +44,12 @@ def read_workbook(path):
             result[sheet.get('name')] = rows
         return result
 
-SONG_COLUMNS = ['index', '원문', '번역명', '밴드', '곡 분류', 'Expert', 'Hard', 'Normal', 'Easy']
+SONG_COLUMNS = ['index', '원문', '번역명', '밴드', '곡 분류', 'Expert', 'Hard', 'Normal', 'Easy', 'YoutubeURL']
 
 def build_catalog(workbook):
     if 'Strings' in workbook:
         raise ValueError('Strings sheet is no longer used; put 원문/번역명 in Songs')
-    if [workbook['Songs'][0].get(column) for column in 'ABCDEFGHI'] != SONG_COLUMNS:
+    if [workbook['Songs'][0].get(column) for column in 'ABCDEFGHIJ'] != SONG_COLUMNS:
         raise ValueError('Songs columns must be: ' + ', '.join(SONG_COLUMNS))
     songs = []
     song_ids = set()
@@ -75,8 +75,16 @@ def build_catalog(workbook):
         if key // 10000 != BAND_CODES.get(band, 60):
             raise ValueError('Song ID/band mismatch: ' + str(key))
         song_ids.add(key)
-        songs.append({'id': key, 'original': original, 'translated': (translated or '').strip() or None,
-                      'band': band, 'category': category, 'levels': levels})
+        song = {'id': key, 'original': original, 'translated': (translated or '').strip() or None,
+                'band': band, 'category': category, 'levels': levels}
+        url = row.get('J')
+        if url is not None and not isinstance(url, str):
+            raise ValueError('Invalid YoutubeURL: ' + str(key))
+        if url and url.strip():
+            if not re.match(r'https://(?:(?:www\.|m\.|music\.)?youtube\.com|youtu\.be)/', url.strip(), re.I):
+                raise ValueError('Invalid YoutubeURL: ' + str(key))
+            song['youtubeUrl'] = url.strip()
+        songs.append(song)
     if not songs: raise ValueError('Workbook contains no songs')
     return {'source': 'Data.xlsx', 'generatedAt': datetime.now(timezone.utc).isoformat(),
             'songs': sorted(songs, key=lambda song: song['id'])}
