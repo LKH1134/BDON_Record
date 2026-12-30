@@ -1,6 +1,15 @@
 # BDON Record 인계
 
-## 2026-12-24 신곡 2곡 (최신)
+## 2026-12-31 신곡 4곡과 YouTube 검색 링크 (최신)
+
+- `536a0a9`에서 어나더 2곡을 오리지널로, 애니메이션·버추얼 각 1곡을 커버로 추가했습니다. [곡별 ID와 레벨](docs/SONG_IDS.md)을 참고하세요.
+- `543681d`에서 `101001` 예시를 전체 108곡으로 확대했습니다. `Songs` J열의 `YoutubeURL`을 카탈로그의 `youtubeUrl`로 읽어 올퍼펙트 오른쪽에 연결합니다.
+- `2feee18`에서 `101007` 검색어를 수정하고 `Info` 26~27행에 두 버전의 규칙을 기록했습니다. 기본 검색어는 `원문 アワーノーツ`입니다. 같은 제목의 두 곡을 구분하기 위해 MyGO!!!!!(`101007`)만 `春日影(MyGO!!!!! ver.) アワーノーツ`로 검색합니다. CRYCHIC(`601001`)은 `春日影 アワーノーツ`를 유지합니다.
+- 전체 테스트 61개와 Workers dry-run 통과 후 `test`를 `main`에 fast-forward 병합하고 양쪽을 푸시했습니다. Workers 버전 `157a4c69-c943-4d40-9948-1ac4d955499c`의 화면 자산과 108곡을 로컬과 대조했습니다. [운영 검증 범위](docs/CLOUDFLARE.md)를 참고하세요.
+- 문서 정리 직전 [Pages 실행](https://github.com/LKH1134/BDON_Record/actions/runs/52792582327)은 대기 중이었고 공개 카탈로그는 104곡이었습니다. `main` 푸시 시 앞선 실행이 취소될 수 있으므로 [최신 실행](https://github.com/LKH1134/BDON_Record/actions)과 공개 `catalog.json`의 108곡 및 `101007` 검색어를 확인합니다.
+- 이번 마무리는 문서만 변경합니다. `main`과 `test`를 같은 문서 커밋으로 동기화하며 최종 체크아웃은 `main`입니다. Workers 재배포와 DB 이전은 필요 없습니다.
+
+## 2026-12-24 신곡 2곡
 
 신곡 두 곡을 추가했습니다. 무겐다이 뮤타입 커버 「ずうっといっしょ！ / 쭈욱 함께!」은 정식 ID `302006`, Expert / Hard / Normal / Easy `24 / 18 / 13 / 8`(인게임 태그는 애니메이션이나 사용자 지시로 `커버` 적용)이고, 일가 Dumb Rock! 오리지널 「ライド・オン・プライド！ / 라이드 온 프라이드」는 정식 ID `501006`, `26 / 19 / 13 / 8`(한국어 상세 캡처가 중복 첨부되어 원문 표기는 재킷과 공식 사이트 기준 적용)입니다. 현재 104곡·416차트, 오리지널 72곡·커버 32곡입니다. Songs에 두 행을 추가하고(ID 오름차순 유지) Info의 무겐다이 뮤타입 커버 범위(`302001~302006`), 일가 Dumb Rock! 오리지널 범위(`501001~501006`)와 곡 수를 갱신했습니다. 기존 102곡과 레이팅 계산은 그대로입니다. 편집 전 원본은 `.local/patch-261224/Data-before.xlsx`에 있습니다.
 
@@ -168,13 +177,13 @@ Songs를 ID 오름차순으로 정렬하고 Info의 무겐다이 뮤타입 오�
 | 주 운영 페이지 | <https://bdon-record.kh12.workers.dev> — 화면·API, D1 계정·기록 저장 |
 | GitHub Pages | <https://lkh1134.github.io/BDON_Record/> — 읽기 전용 악곡 미리보기 |
 | 저장소 | <https://github.com/LKH1134/BDON_Record>, 공개 기준 `main` |
-| Workers 버전 | `11feeb46-43ab-477e-9cab-699bcf5d0a4f` |
-| 카탈로그 | 104곡·416차트, 오리지널 72곡·커버 32곡, 곡명은 Songs 원문·번역명 열 |
+| Workers 버전 | `157a4c69-c943-4d40-9948-1ac4d955499c` |
+| 카탈로그 | 108곡·432차트, 오리지널 74곡·커버 34곡, 곡명은 Songs 원문·번역명 열 |
 | D1 migration | `0001_accounts.sql`, `0002_song_ids.sql` 적용 완료 |
 | 기록 점검 모드 | 해제, `RECORDS_MAINTENANCE=0` |
-| 최근 전체 테스트 | 2026-12-24 `c8fa6cb` 기준: 전체 테스트 60개·importer 4개·Workers dry-run 통과 |
-| 최신 화면 Pages 배포 확인 | `ce7272e` 푸시 후 공개 `/`·`app.js`에 맨 위로 이동 버튼 반영 확인 |
-| 최신 신곡 Pages 배포 확인 | `c8fa6cb`의 [Pages 배포](https://github.com/LKH1134/BDON_Record/actions/runs/51608127069) 후 공개 카탈로그 104곡 일치 |
+| 최근 전체 테스트 | 2026-12-31 `2feee18` 기준 전체 테스트 61개·Workers dry-run 통과 |
+| 이전 화면 Pages 확인 | `ce7272e` 푸시 후 공개 `/`·`app.js`에 맨 위로 이동 버튼 반영 확인 |
+| 12월 24일 Pages 확인 | `c8fa6cb`의 [Pages 배포](https://github.com/LKH1134/BDON_Record/actions/runs/51608127069) 후 공개 카탈로그 104곡 일치 |
 
 Workers의 Git 자동 배포 연결 여부는 확인되지 않았습니다. 실제 운영 업데이트는 CLI 배포로 완료했으며, `main` 푸시는 Pages workflow를 실행합니다.
 
