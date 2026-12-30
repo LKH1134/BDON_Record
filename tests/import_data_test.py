@@ -16,12 +16,16 @@ class ImportDataTests(unittest.TestCase):
     def test_workbook_category_and_shifted_levels(self):
         data = build_catalog(self.workbook)
         self.assertEqual(list(data), ['source', 'generatedAt', 'songs'])
-        self.assertEqual(len(data['songs']), 104)
+        self.assertEqual(len(data['songs']), 108)
         songs = {s['id']: s for s in data['songs']}
         self.assertEqual(data['songs'][0], {
             'id': 101001, 'original': '迷星叫', 'translated': '헤매는 노래', 'band': 'MyGO!!!!!',
             'category': '오리지널', 'levels': {'expert': 25, 'hard': 20, 'normal': 13, 'easy': 9}})
         for song_id, band, category, levels, original, translated in [
+                (101022, 'MyGO!!!!!', '오리지널', (26, 22, 15, 8), '黒のバースデイ(MyGO!!!!! ver.)', '검은 버스데이(MyGO!!!!! ver.)'),
+                (201021, 'Ave Mujica', '오리지널', (23, 19, 13, 9), '潜在表明(Ave Mujica ver.)', '잠재표명(Ave Mujica ver.)'),
+                (302007, '무겐다이 뮤타입', '커버', (25, 19, 14, 6), 'ハム太郎とっとこうた', 'HAMUTAROU TOTTOKOUTA'),
+                (502007, '일가 Dumb Rock!', '커버', (29, 23, 15, 7), 'オーバーライド', '오버라이드'),
                 (102007, 'MyGO!!!!!', '커버', (26, 20, 14, 7), 'ノンブレス・オブリージュ', None),
                 (202007, 'Ave Mujica', '커버', (25, 17, 11, 7), '怪物', None),
                 (502006, '일가 Dumb Rock!', '커버', (23, 17, 14, 7), 'ハレ晴レユカイ', 'Hare Hare Yukai'),

@@ -1,6 +1,6 @@
 {
   "source": "Data.xlsx",
-  "generatedAt": "2026-12-24T14:46:32.255754+00:00",
+  "generatedAt": "2026-12-30T16:11:08.484701+00:00",
   "songs": [
     {
       "id": 101001,
@@ -273,6 +273,19 @@
         "hard": 15,
         "normal": 11,
         "easy": 6
+      }
+    },
+    {
+      "id": 101022,
+      "original": "黒のバースデイ(MyGO!!!!! ver.)",
+      "translated": "검은 버스데이(MyGO!!!!! ver.)",
+      "band": "MyGO!!!!!",
+      "category": "오리지널",
+      "levels": {
+        "expert": 26,
+        "hard": 22,
+        "normal": 15,
+        "easy": 8
       }
     },
     {
@@ -624,6 +637,19 @@
         "hard": 21,
         "normal": 15,
         "easy": 10
+      }
+    },
+    {
+      "id": 201021,
+      "original": "潜在表明(Ave Mujica ver.)",
+      "translated": "잠재표명(Ave Mujica ver.)",
+      "band": "Ave Mujica",
+      "category": "오리지널",
+      "levels": {
+        "expert": 23,
+        "hard": 19,
+        "normal": 13,
+        "easy": 9
       }
     },
     {
@@ -1030,6 +1056,19 @@
       }
     },
     {
+      "id": 302007,
+      "original": "ハム太郎とっとこうた",
+      "translated": "HAMUTAROU TOTTOKOUTA",
+      "band": "무겐다이 뮤타입",
+      "category": "커버",
+      "levels": {
+        "expert": 25,
+        "hard": 19,
+        "normal": 14,
+        "easy": 6
+      }
+    },
+    {
       "id": 401001,
       "original": "起死開戦",
       "translated": "기사개전",
@@ -1338,6 +1377,19 @@
         "expert": 23,
         "hard": 17,
         "normal": 14,
+        "easy": 7
+      }
+    },
+    {
+      "id": 502007,
+      "original": "オーバーライド",
+      "translated": "오버라이드",
+      "band": "일가 Dumb Rock!",
+      "category": "커버",
+      "levels": {
+        "expert": 29,
+        "hard": 23,
+        "normal": 15,
         "easy": 7
       }
     },
