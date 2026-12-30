@@ -13,7 +13,8 @@ test('six-digit IDs group all songs by band and original/cover with titles store
   for (const song of catalog.songs) {
     const { youtubeUrl, ...fields } = song;
     assert.deepEqual(Object.keys(fields),['id','original','translated','band','category','levels']);
-    assert.equal(youtubeUrl, 'https://www.youtube.com/results?search_query=' + song.original + ' アワーノーツ');
+    const searchTitle = song.id === 101007 ? '春日影(MyGO!!!!! ver.)' : song.original;
+    assert.equal(youtubeUrl, 'https://www.youtube.com/results?search_query=' + searchTitle + ' アワーノーツ');
     assert.ok(song.original.trim());
     assert.ok(song.translated===null || song.translated.trim());
   }

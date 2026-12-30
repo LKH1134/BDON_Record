@@ -69,7 +69,9 @@ test('YouTube links follow the song across difficulty changes and leave record c
   for (const song of catalog.songs) {
     const anchor = list.querySelector(`tr[data-song="${song.id}"] a.youtube-link`);
     assert.equal(anchor.getAttribute('href'), song.youtubeUrl);
-    assert.equal(new URL(anchor.href).searchParams.get('search_query'), song.original + ' アワーノーツ');
+    const query = new URL(anchor.href).searchParams.get('search_query');
+    if (song.id === 101007) assert.equal(query, '春日影(MyGO!!!!! ver.) アワーノーツ');
+    if (song.id === 601001) assert.equal(query, '春日影 アワーノーツ');
   }
 });
 
