@@ -16,7 +16,7 @@ class ImportDataTests(unittest.TestCase):
     def test_workbook_category_and_shifted_levels(self):
         data = build_catalog(self.workbook)
         self.assertEqual(list(data), ['source', 'generatedAt', 'songs'])
-        self.assertEqual(len(data['songs']), 109)
+        self.assertEqual(len(data['songs']), 110)
         songs = {s['id']: s for s in data['songs']}
         self.assertEqual(data['songs'][0], {
             'id': 101001, 'original': '迷星叫', 'translated': '헤매는 노래', 'band': 'MyGO!!!!!',
@@ -29,6 +29,7 @@ class ImportDataTests(unittest.TestCase):
                 (502007, '일가 Dumb Rock!', '커버', (29, 23, 15, 7), 'オーバーライド', '오버라이드'),
                 (102008, 'MyGO!!!!!', '커버', (24, 18, 15, 7), 'Henceforth', 'Henceforth'),
                 (102007, 'MyGO!!!!!', '커버', (26, 20, 14, 7), 'ノンブレス・オブリージュ', None),
+                (202008, 'Ave Mujica', '커버', (28, 22, 14, 8), 'モエチャッカファイア', '차가운상어아가씨'),
                 (202007, 'Ave Mujica', '커버', (25, 17, 11, 7), '怪物', None),
                 (502006, '일가 Dumb Rock!', '커버', (23, 17, 14, 7), 'ハレ晴レユカイ', 'Hare Hare Yukai'),
                 (201019, 'Ave Mujica', '오리지널', (25, 18, 11, 6), 'ふたつの月 ~Deep Into The Forest~', '두개의 달 ~Deep Into The Forest~'),

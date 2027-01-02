@@ -6,9 +6,9 @@ import { readFile } from 'node:fs/promises';
 const catalog = JSON.parse(await readFile(new URL('../data/catalog.json',import.meta.url),'utf8'));
 
 test('six-digit IDs group all songs by band and original/cover with titles stored on each song', () => {
-  const groups = new Map([[101,22],[102,8],[201,21],[202,7],[301,18],[302,7],[401,6],[402,6],[501,6],[502,7],[601,1]]);
+  const groups = new Map([[101,22],[102,8],[201,21],[202,8],[301,18],[302,7],[401,6],[402,6],[501,6],[502,7],[601,1]]);
   const bands = {10:'MyGO!!!!!',20:'Ave Mujica',30:'무겐다이 뮤타입',40:'millsage',50:'일가 Dumb Rock!',60:'CRYCHIC'};
-  assert.equal(new Set(catalog.songs.map(s=>s.id)).size,109);
+  assert.equal(new Set(catalog.songs.map(s=>s.id)).size,110);
   assert.deepEqual(Object.keys(catalog),['source','generatedAt','songs']);
   for (const song of catalog.songs) {
     const { youtubeUrl, ...fields } = song;
@@ -19,7 +19,7 @@ test('six-digit IDs group all songs by band and original/cover with titles store
     assert.ok(song.translated===null || song.translated.trim());
   }
   assert.equal(catalog.songs.filter(s=>s.category==='오리지널').length,74);
-  assert.equal(catalog.songs.filter(s=>s.category==='커버').length,35);
+  assert.equal(catalog.songs.filter(s=>s.category==='커버').length,36);
   for (const [prefix,count] of groups) {
     const songs = catalog.songs.filter(s=>Math.floor(s.id/1000)===prefix);
     assert.deepEqual(songs.map(s=>s.id),Array.from({length:count},(_,i)=>prefix*1000+i+1));

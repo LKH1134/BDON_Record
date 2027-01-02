@@ -1,6 +1,6 @@
 {
   "source": "Data.xlsx",
-  "generatedAt": "2027-01-01T06:36:05.678959+00:00",
+  "generatedAt": "2027-01-02T08:30:58.788355+00:00",
   "songs": [
     {
       "id": 101001,
@@ -813,6 +813,20 @@
         "easy": 7
       },
       "youtubeUrl": "https://www.youtube.com/results?search_query=怪物 アワーノーツ"
+    },
+    {
+      "id": 202008,
+      "original": "モエチャッカファイア",
+      "translated": "차가운상어아가씨",
+      "band": "Ave Mujica",
+      "category": "커버",
+      "levels": {
+        "expert": 28,
+        "hard": 22,
+        "normal": 14,
+        "easy": 8
+      },
+      "youtubeUrl": "https://www.youtube.com/results?search_query=モエチャッカファイア アワーノーツ"
     },
     {
       "id": 301001,
